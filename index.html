@@ -41,6 +41,10 @@
       --peri-soft: rgba(124, 58, 237, 0.12);
       --peri-text: #6d28d9;
       --peri-border: rgba(124, 58, 237, 0.35);
+      --range: #0d9488;
+      --range-soft: rgba(13, 148, 136, 0.13);
+      --range-text: #0f766e;
+      --range-border: rgba(13, 148, 136, 0.38);
       --ok: #10b981;
       --ok-soft: rgba(16, 185, 129, 0.13);
       --ok-text: #047857;
@@ -82,6 +86,10 @@
       --peri-soft: rgba(168, 85, 247, 0.18);
       --peri-text: #c084fc;
       --peri-border: rgba(168, 85, 247, 0.42);
+      --range: #0d9488;
+      --range-soft: rgba(20, 184, 166, 0.18);
+      --range-text: #2dd4bf;
+      --range-border: rgba(20, 184, 166, 0.42);
       --ok: #10b981;
       --ok-soft: rgba(16, 185, 129, 0.17);
       --ok-text: #34d399;
@@ -443,6 +451,181 @@
     .scope-btn.active-peri {
       background: var(--peri);
       color: #ffffff;
+    }
+
+    .scope-btn.active-range {
+      background: var(--range);
+      color: #ffffff;
+    }
+
+    .scope-switch.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .scope-switch.cols-3 .scope-btn {
+      font-size: 12px;
+      padding: 9px 4px;
+    }
+
+    .btn-range {
+      background: var(--range);
+      border-color: var(--range);
+      color: #ffffff;
+    }
+
+    .btn-range-soft {
+      background: var(--range-soft);
+      border-color: var(--range-border);
+      color: var(--range-text);
+    }
+
+    .chip.active-range {
+      background: var(--range);
+      border-color: var(--range);
+      color: #ffffff;
+    }
+
+    /* Range Swipe Setup Panel */
+    .range-panel {
+      background: var(--surface);
+      border: 1px solid var(--range-border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .range-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--range-soft);
+      border: 1px solid var(--range-border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--range-text);
+    }
+
+    .range-summary-text {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.35;
+    }
+
+    .range-group-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 0 0 6px;
+    }
+
+    .range-pair-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .range-tilde {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .num-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .num-input:focus {
+      border-color: var(--range);
+    }
+
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .count-btn {
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .count-btn.active {
+      background: var(--range);
+      border-color: var(--range);
+      color: #ffffff;
+    }
+
+    .range-seg-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .range-seg-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .rseg-btn {
+      padding: 7px 4px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    .rseg-btn.active {
+      background: var(--range);
+      color: #ffffff;
+    }
+
+    .range-hint-box {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--range-text);
+      background: var(--range-soft);
+      border: 1px solid var(--range-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+      line-height: 1.4;
     }
 
     /* Filter Chips & Selects */
@@ -1285,8 +1468,11 @@
   <main class="app-main">
     <!-- HOME TAB -->
     <section id="tab-home" class="tab-view active">
-      <div class="filter-row" style="margin-bottom:12px;">
+      <div class="filter-row" style="margin-bottom:10px;">
         <select id="homeBookSelect" class="select-pill"></select>
+      </div>
+      <div style="margin-bottom:12px;">
+        <button class="btn btn-range-soft btn-block" type="button" id="homeOpenRangeSwipe">🎯 見出し語〜周辺難語 範囲指定スワイプ暗記 →</button>
       </div>
 
       <!-- 枠1：見出し語 -->
@@ -1390,14 +1576,80 @@
 
     <!-- CARDS TAB -->
     <section id="tab-cards" class="tab-view">
-      <div class="scope-switch" id="cardScopeSwitch">
+      <div class="scope-switch cols-3" id="cardScopeSwitch">
         <button class="scope-btn active-head" data-scope="headword" type="button">📘 見出し語</button>
         <button class="scope-btn" data-scope="peripheral" type="button">✨ 周辺難語</button>
+        <button class="scope-btn" data-scope="range" type="button">🎯 範囲指定</button>
       </div>
-      <div class="filter-row">
+
+      <!-- 通常フィルター（見出し語／周辺難語） -->
+      <div class="filter-row" id="cardStandardFilters">
         <select id="cardBookSelect" class="select-pill"></select>
         <select id="cardUnitSelect" class="select-pill"></select>
       </div>
+
+      <!-- 範囲指定スワイプ設定（折りたたみバー＋展開パネル） -->
+      <div id="cardRangeWrap" style="display:none;">
+        <div class="range-summary-bar" id="rangeSummaryBar" style="display:none;">
+          <span class="range-summary-text" id="rangeSummaryText">範囲設定</span>
+          <button class="btn btn-sm btn-range" id="btnToggleRangePanel" type="button">⚙ 範囲・枚数</button>
+        </div>
+
+        <div class="range-panel" id="rangeConfigPanel">
+          <div class="panel-title" style="margin-bottom:10px;">
+            <span style="color:var(--range-text);">🎯 範囲指定スワイプ設定</span>
+            <button class="btn btn-sm" id="btnCloseRangePanel" type="button">折りたたむ ▴</button>
+          </div>
+
+          <div class="range-group-lbl">1. 対象語彙（見出し語〜周辺難語）</div>
+          <div class="range-seg-3" id="rangeKindSeg">
+            <button class="rseg-btn active" data-rkind="both" type="button">見出し＋周辺</button>
+            <button class="rseg-btn" data-rkind="headword" type="button">見出し語のみ</button>
+            <button class="rseg-btn" data-rkind="peripheral" type="button">周辺難語のみ</button>
+          </div>
+
+          <div class="range-group-lbl">2. 教材・範囲の指定方法</div>
+          <div class="filter-row" style="margin-bottom:8px;">
+            <select id="rangeBookSelect" class="select-pill"></select>
+          </div>
+          <div class="range-seg-2" id="rangeBySeg">
+            <button class="rseg-btn active" data-rby="day" type="button">📅 DAY範囲で指定</button>
+            <button class="rseg-btn" data-rby="num" type="button">🔢 単語番号で指定</button>
+          </div>
+
+          <div id="rangeDayInputs" class="range-pair-row">
+            <select id="rangeStartDay" class="select-pill"></select>
+            <span class="range-tilde">〜</span>
+            <select id="rangeEndDay" class="select-pill"></select>
+          </div>
+
+          <div id="rangeNumInputs" class="range-pair-row" style="display:none;">
+            <input id="rangeStartNum" class="num-input" type="number" inputmode="numeric" min="1" value="1" placeholder="開始No." />
+            <span class="range-tilde">〜</span>
+            <input id="rangeEndNum" class="num-input" type="number" inputmode="numeric" min="1" value="420" placeholder="終了No." />
+          </div>
+
+          <div class="range-group-lbl">3. カード量（出題枚数）</div>
+          <div class="count-grid" id="rangeCountGrid">
+            <button class="count-btn" data-rcount="10" type="button">10問</button>
+            <button class="count-btn active" data-rcount="30" type="button">30問</button>
+            <button class="count-btn" data-rcount="50" type="button">50問</button>
+            <button class="count-btn" data-rcount="100" type="button">100問</button>
+            <button class="count-btn" data-rcount="1000" type="button">1000問</button>
+            <button class="count-btn" data-rcount="999999" type="button">全問</button>
+          </div>
+
+          <div class="range-group-lbl">4. 出題順</div>
+          <div class="range-seg-2" id="rangeOrderSeg">
+            <button class="rseg-btn active" data-rorder="random" type="button">🔀 ランダム</button>
+            <button class="rseg-btn" data-rorder="order" type="button">🔢 番号順</button>
+          </div>
+
+          <div class="range-hint-box" id="rangePoolHint">該当候補を集計中…</div>
+          <button class="btn btn-range btn-block" id="btnApplyRangeDeck" type="button">▶ この範囲でスワイプ開始</button>
+        </div>
+      </div>
+
       <div class="chip-scroll" id="cardTargetChips" style="margin-bottom:10px;">
         <button class="chip active" data-target="todo" type="button">未習得（未学習＋覚えてない）</button>
         <button class="chip" data-target="weak" type="button">覚えてないのみ</button>
@@ -1626,7 +1878,7 @@
         showHeadUnits: true,
         showPeriUnits: true,
         // Cards
-        cardScope: 'headword', // 'headword' | 'peripheral'
+        cardScope: 'headword', // 'headword' | 'peripheral' | 'range'
         cardBook: 'ALL',
         cardUnit: 'ALL',
         cardTarget: 'todo',
@@ -1635,6 +1887,18 @@
         cardFlipped: false,
         cardUndoStack: [],
         cardSessionStats: { ok: 0, weak: 0 },
+        cardSessionMissed: [],
+        // Custom Range Swipe Mode
+        rangeKind: 'both',      // 'both' | 'headword' | 'peripheral'
+        rangeBook: 'ALL',
+        rangeBy: 'day',         // 'day' | 'num'
+        rangeStartDay: '',
+        rangeEndDay: '',
+        rangeStartNum: 1,
+        rangeEndNum: 420,
+        rangeCount: 30,         // 10 | 30 | 50 | 100 | 1000 | 999999
+        rangeOrder: 'random',   // 'random' | 'order'
+        rangePanelOpen: true,
         // Quiz
         quizMode: 'meaning',
         quizBook: 'ALL',
@@ -2246,45 +2510,204 @@
         renderHomeUnitGrid('peripheral', state.homeBook, document.getElementById('homePeriUnitGrid'), state.showPeriUnits);
       }
 
-      /* ========= FLASHCARDS (SWIPE & FLIP for BOTH 見出し語 & 周辺難語) ========= */
+      /* ========= FLASHCARDS (見出し語 / 周辺難語 / 範囲指定ミックス) ========= */
       function syncScopeButtons(containerId, activeScope) {
         var btns = document.querySelectorAll('#' + containerId + ' .scope-btn');
         for (var i = 0; i < btns.length; i++) {
           var s = btns[i].getAttribute('data-scope');
-          btns[i].classList.remove('active-head', 'active-peri');
+          btns[i].classList.remove('active-head', 'active-peri', 'active-range');
           if (s === activeScope) {
-            btns[i].classList.add(s === 'peripheral' ? 'active-peri' : 'active-head');
+            if (s === 'peripheral') btns[i].classList.add('active-peri');
+            else if (s === 'range') btns[i].classList.add('active-range');
+            else btns[i].classList.add('active-head');
           }
         }
       }
 
-      function buildCardDeck(doShuffle) {
-        syncScopeButtons('cardScopeSwitch', state.cardScope);
-        var isPeri = state.cardScope === 'peripheral';
+      function getRangeCandidates() {
+        var bookId = state.rangeBook || 'ALL';
+        var target = state.cardTarget;
+        var kind = state.rangeKind;
+        var list = [];
 
-        var bookSel = document.getElementById('cardBookSelect');
-        var unitSel = document.getElementById('cardUnitSelect');
-        populateBookSelect(bookSel, state.cardBook);
-        state.cardBook = bookSel.value;
-        populateUnitSelect(unitSel, state.cardScope, state.cardBook, state.cardUnit);
-        state.cardUnit = unitSel.value;
+        if (kind === 'both' || kind === 'headword') {
+          list = list.concat(getFilteredItems('headword', bookId, 'ALL', target));
+        }
+        if (kind === 'both' || kind === 'peripheral') {
+          list = list.concat(getFilteredItems('peripheral', bookId, 'ALL', target));
+        }
+
+        if (state.rangeBy === 'day') {
+          var units = getUnitsForScope('headword', bookId);
+          if (units.length) {
+            var sIdx = units.indexOf(state.rangeStartDay);
+            var eIdx = units.indexOf(state.rangeEndDay);
+            if (sIdx === -1) sIdx = 0;
+            if (eIdx === -1) eIdx = units.length - 1;
+            var lo = Math.min(sIdx, eIdx);
+            var hi = Math.max(sIdx, eIdx);
+            var allowedUnits = {};
+            for (var u = lo; u <= hi; u++) allowedUnits[units[u]] = true;
+            list = list.filter(function (w) { return !!allowedUnits[w.unit]; });
+          }
+        } else {
+          var a = parseInt(state.rangeStartNum, 10);
+          var b = parseInt(state.rangeEndNum, 10);
+          if (isNaN(a)) a = 1;
+          if (isNaN(b)) b = 999999;
+          var minN = Math.min(a, b);
+          var maxN = Math.max(a, b);
+          list = list.filter(function (w) {
+            var n = parseInt(w.num, 10);
+            if (isNaN(n)) return false;
+            return n >= minN && n <= maxN;
+          });
+        }
+
+        // Deterministic sort by unit -> num -> headword before peripheral
+        list.sort(function (a, b) {
+          var ua = parseUnitOrder(a.unit);
+          var ub = parseUnitOrder(b.unit);
+          if (ua !== ub) return ua - ub;
+          var na = parseInt(a.num, 10) || 0;
+          var nb = parseInt(b.num, 10) || 0;
+          if (na !== nb) return na - nb;
+          var pa = a.isPeri ? 1 : 0;
+          var pb = b.isPeri ? 1 : 0;
+          return pa - pb;
+        });
+        return list;
+      }
+
+      function syncRangeUI() {
+        var rBookSel = document.getElementById('rangeBookSelect');
+        populateBookSelect(rBookSel, state.rangeBook);
+        state.rangeBook = rBookSel.value;
+
+        var units = getUnitsForScope('headword', state.rangeBook);
+        var startSel = document.getElementById('rangeStartDay');
+        var endSel = document.getElementById('rangeEndDay');
+        var optsHtml = units.map(function (u) {
+          return '<option value="' + escHtml(u) + '">' + escHtml(u) + '</option>';
+        }).join('');
+        startSel.innerHTML = optsHtml || '<option value="">—</option>';
+        endSel.innerHTML = optsHtml || '<option value="">—</option>';
+
+        if (units.length) {
+          if (units.indexOf(state.rangeStartDay) === -1) state.rangeStartDay = units[0];
+          if (units.indexOf(state.rangeEndDay) === -1) state.rangeEndDay = units[units.length - 1];
+          startSel.value = state.rangeStartDay;
+          endSel.value = state.rangeEndDay;
+        }
+
+        // Update num bounds defaults if needed
+        var startNumEl = document.getElementById('rangeStartNum');
+        var endNumEl = document.getElementById('rangeEndNum');
+        startNumEl.value = state.rangeStartNum;
+        endNumEl.value = state.rangeEndNum;
+
+        // Kind seg
+        var kBtns = document.querySelectorAll('#rangeKindSeg .rseg-btn');
+        for (var i = 0; i < kBtns.length; i++) {
+          kBtns[i].classList.toggle('active', kBtns[i].getAttribute('data-rkind') === state.rangeKind);
+        }
+        // RangeBy seg
+        var bBtns = document.querySelectorAll('#rangeBySeg .rseg-btn');
+        for (var j = 0; j < bBtns.length; j++) {
+          bBtns[j].classList.toggle('active', bBtns[j].getAttribute('data-rby') === state.rangeBy);
+        }
+        document.getElementById('rangeDayInputs').style.display = state.rangeBy === 'day' ? 'grid' : 'none';
+        document.getElementById('rangeNumInputs').style.display = state.rangeBy === 'num' ? 'grid' : 'none';
+
+        // Count buttons
+        var cntBtns = document.querySelectorAll('#rangeCountGrid .count-btn');
+        for (var c = 0; c < cntBtns.length; c++) {
+          cntBtns[c].classList.toggle('active', parseInt(cntBtns[c].getAttribute('data-rcount'), 10) === state.rangeCount);
+        }
+
+        // Order seg
+        var oBtns = document.querySelectorAll('#rangeOrderSeg .rseg-btn');
+        for (var o = 0; o < oBtns.length; o++) {
+          oBtns[o].classList.toggle('active', oBtns[o].getAttribute('data-rorder') === state.rangeOrder);
+        }
+
+        // Live candidate count
+        var cands = getRangeCandidates();
+        var headCnt = cands.filter(function (x) { return !x.isPeri; }).length;
+        var periCnt = cands.length - headCnt;
+        var limit = state.rangeCount >= 999999 ? cands.length : Math.min(cands.length, state.rangeCount);
+        var countLabel = state.rangeCount >= 999999 ? '全問' : (state.rangeCount + '問');
+        document.getElementById('rangePoolHint').textContent =
+          '該当候補：' + cands.length + '語（見出し ' + headCnt + ' ＋ 周辺 ' + periCnt + '） → 出題：' + limit + '枚';
+
+        // Summary bar text
+        var kindText = state.rangeKind === 'both' ? '見出し＋周辺' : (state.rangeKind === 'headword' ? '見出し語のみ' : '周辺難語のみ');
+        var spanText = '';
+        if (state.rangeBy === 'day') {
+          var sIdx = units.indexOf(state.rangeStartDay);
+          var eIdx = units.indexOf(state.rangeEndDay);
+          var d1 = units[Math.min(sIdx, eIdx)] || state.rangeStartDay;
+          var d2 = units[Math.max(sIdx, eIdx)] || state.rangeEndDay;
+          spanText = d1 === d2 ? d1 : (d1 + '〜' + d2);
+        } else {
+          var n1 = Math.min(parseInt(state.rangeStartNum, 10) || 1, parseInt(state.rangeEndNum, 10) || 1);
+          var n2 = Math.max(parseInt(state.rangeStartNum, 10) || 1, parseInt(state.rangeEndNum, 10) || 1);
+          spanText = '#' + n1 + '〜#' + n2;
+        }
+        document.getElementById('rangeSummaryText').textContent =
+          kindText + '｜' + spanText + '｜' + countLabel + '（' + (state.rangeOrder === 'random' ? 'ランダム' : '番号順') + '）';
+
+        document.getElementById('rangeConfigPanel').style.display = state.rangePanelOpen ? 'block' : 'none';
+        document.getElementById('rangeSummaryBar').style.display = state.rangePanelOpen ? 'none' : 'flex';
+      }
+
+      function buildCardDeck(doShuffle, customDeck) {
+        syncScopeButtons('cardScopeSwitch', state.cardScope);
+        var isPeriScope = state.cardScope === 'peripheral';
+        var isRangeScope = state.cardScope === 'range';
+
+        document.getElementById('cardStandardFilters').style.display = isRangeScope ? 'none' : 'flex';
+        document.getElementById('cardRangeWrap').style.display = isRangeScope ? 'block' : 'none';
 
         var chips = document.querySelectorAll('#cardTargetChips .chip');
         for (var i = 0; i < chips.length; i++) {
           var t = chips[i].getAttribute('data-target');
-          chips[i].classList.remove('active', 'active-peri', 'active-save');
+          chips[i].classList.remove('active', 'active-peri', 'active-range', 'active-save');
           if (t === state.cardTarget) {
             if (t === 'saved') chips[i].classList.add('active-save');
-            else chips[i].classList.add(isPeri ? 'active-peri' : 'active');
+            else if (isRangeScope) chips[i].classList.add('active-range');
+            else chips[i].classList.add(isPeriScope ? 'active-peri' : 'active');
           }
         }
 
-        var deck = getFilteredItems(state.cardScope, state.cardBook, state.cardUnit, state.cardTarget);
-        state.cardDeck = doShuffle ? shuffleArr(deck) : deck;
+        var deck;
+        if (customDeck) {
+          deck = doShuffle ? shuffleArr(customDeck) : customDeck.slice();
+          if (isRangeScope) syncRangeUI();
+        } else if (isRangeScope) {
+          syncRangeUI();
+          var cands = getRangeCandidates();
+          var shouldShuffle = doShuffle || state.rangeOrder === 'random';
+          var ordered = shouldShuffle ? shuffleArr(cands) : cands;
+          deck = state.rangeCount >= 999999 ? ordered : ordered.slice(0, state.rangeCount);
+        } else {
+          var bookSel = document.getElementById('cardBookSelect');
+          var unitSel = document.getElementById('cardUnitSelect');
+          populateBookSelect(bookSel, state.cardBook);
+          state.cardBook = bookSel.value;
+          populateUnitSelect(unitSel, state.cardScope, state.cardBook, state.cardUnit);
+          state.cardUnit = unitSel.value;
+
+          var base = getFilteredItems(state.cardScope, state.cardBook, state.cardUnit, state.cardTarget);
+          deck = doShuffle ? shuffleArr(base) : base;
+        }
+
+        state.cardDeck = deck;
         state.cardIndex = 0;
         state.cardFlipped = false;
         state.cardUndoStack = [];
         state.cardSessionStats = { ok: 0, weak: 0 };
+        state.cardSessionMissed = [];
         renderCardStage();
       }
 
@@ -2366,7 +2789,8 @@
 
       function renderCardStage() {
         syncScopeButtons('cardScopeSwitch', state.cardScope);
-        var isPeri = state.cardScope === 'peripheral';
+        var isRangeScope = state.cardScope === 'range';
+        var isPeriScope = state.cardScope === 'peripheral';
         var stage = document.getElementById('swipeStage');
         var dock = document.getElementById('cardDock');
         var progText = document.getElementById('cardProgressText');
@@ -2375,10 +2799,12 @@
         if (!total) {
           progText.textContent = '0 / 0';
           dock.style.display = 'none';
+          var scopeLabel = isRangeScope ? '単語' : (isPeriScope ? '周辺難語' : '見出し語');
+          var btnCls = isRangeScope ? 'btn-range' : (isPeriScope ? 'btn-peri' : 'btn-primary');
           stage.innerHTML = '<div class="panel empty-state">' +
             '<div style="font-size:28px;margin-bottom:8px;">✨</div>' +
-            'この条件に該当する' + (isPeri ? '周辺難語' : '見出し語') + 'はありません。<br>' +
-            '<div style="margin-top:14px;"><button class="btn ' + (isPeri ? 'btn-peri' : 'btn-primary') + '" id="btnShowAllCards" type="button">「すべて」を表示する</button></div>' +
+            'この条件に該当する' + scopeLabel + 'はありません。<br>' +
+            '<div style="margin-top:14px;"><button class="btn ' + btnCls + '" id="btnShowAllCards" type="button">「すべて」を表示する</button></div>' +
           '</div>';
           var b = document.getElementById('btnShowAllCards');
           if (b) b.addEventListener('click', function () { state.cardTarget = 'all'; buildCardDeck(false); });
@@ -2388,28 +2814,52 @@
         if (state.cardIndex >= total) {
           progText.textContent = total + ' / ' + total + ' 完了';
           dock.style.display = 'none';
+          var titlePrefix = isRangeScope ? '範囲指定 ' : (isPeriScope ? '周辺難語 ' : '');
+          var mainBtnCls = isRangeScope ? 'btn-range' : (isPeriScope ? 'btn-peri' : 'btn-primary');
+          var missedCount = state.cardSessionMissed.length;
+          var retryLabel = isRangeScope && missedCount > 0
+            ? '🔥 今「覚えてない」にした ' + missedCount + ' 語だけ復習'
+            : '🔥 覚えてないだけもう1周';
+          var nextSetLabel = isRangeScope
+            ? '🎲 同じ範囲でもう1セット（' + (state.rangeCount >= 999999 ? '全問' : state.rangeCount + '問') + '）'
+            : '↻ 同じ範囲を最初から';
+
           stage.innerHTML = '<div class="panel empty-state">' +
             '<div style="font-size:34px;margin-bottom:8px;">🎉</div>' +
-            '<div style="font-size:18px;font-weight:900;color:var(--text);margin-bottom:8px;">' + (isPeri ? '周辺難語 ' : '') + '1周クリア！</div>' +
+            '<div style="font-size:18px;font-weight:900;color:var(--text);margin-bottom:8px;">' + titlePrefix + total + '枚クリア！</div>' +
             '<div style="margin-bottom:16px;">◯ 覚えてる：<strong class="c-ok">' + state.cardSessionStats.ok + '</strong>語 ／ ✕ 覚えてない：<strong class="c-weak">' + state.cardSessionStats.weak + '</strong>語</div>' +
             '<div style="display:flex;flex-direction:column;gap:8px;">' +
-              '<button class="btn btn-weak btn-block" id="btnRetryWeakDeck" type="button">🔥 覚えてないだけもう1周</button>' +
-              '<button class="btn ' + (isPeri ? 'btn-peri' : 'btn-primary') + ' btn-block" id="btnRestartSameDeck" type="button">↻ 同じ範囲を最初から</button>' +
+              '<button class="btn btn-weak btn-block" id="btnRetryWeakDeck" type="button">' + retryLabel + '</button>' +
+              '<button class="btn ' + mainBtnCls + ' btn-block" id="btnRestartSameDeck" type="button">' + nextSetLabel + '</button>' +
+              (isRangeScope ? '<button class="btn btn-block" id="btnReopenRangeSetup" type="button">⚙ 範囲・カード量を変更する</button>' : '') +
             '</div>' +
           '</div>';
           document.getElementById('btnRetryWeakDeck').addEventListener('click', function () {
-            state.cardTarget = 'weak';
-            buildCardDeck(true);
+            if (isRangeScope && state.cardSessionMissed.length > 0) {
+              buildCardDeck(true, state.cardSessionMissed.slice());
+            } else {
+              state.cardTarget = 'weak';
+              buildCardDeck(true);
+            }
           });
           document.getElementById('btnRestartSameDeck').addEventListener('click', function () {
-            buildCardDeck(false);
+            buildCardDeck(isRangeScope && state.rangeOrder === 'random');
           });
+          var reopenBtn = document.getElementById('btnReopenRangeSetup');
+          if (reopenBtn) {
+            reopenBtn.addEventListener('click', function () {
+              state.rangePanelOpen = true;
+              syncRangeUI();
+              window.scrollTo(0, 0);
+            });
+          }
           return;
         }
 
         dock.style.display = 'grid';
-        progText.textContent = (isPeri ? '周辺 ' : '') + (state.cardIndex + 1) + ' / ' + total;
         var w = state.cardDeck[state.cardIndex];
+        var isPeri = !!w.isPeri;
+        progText.textContent = (isRangeScope ? (isPeri ? '範囲・周辺 ' : '範囲・見出し ') : (isPeri ? '周辺 ' : '')) + (state.cardIndex + 1) + ' / ' + total;
         var rec = getRec(w.id, isPeri);
 
         var saveBtn = document.getElementById('btnSwipeSave');
@@ -2424,7 +2874,7 @@
             '<span class="badge">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>' +
             (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
             stBadge
-          : '<span class="badge badge-book">' + escHtml(w.unit) + '</span>' +
+          : '<span class="badge badge-book">' + (isRangeScope ? '見出し語 ' : '') + escHtml(w.unit) + '</span>' +
             '<span class="badge">#' + escHtml(w.num) + '</span>' +
             (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
             stBadge;
@@ -2472,14 +2922,18 @@
 
       function classifyCurrentCard(status, animateDir) {
         if (state.cardIndex >= state.cardDeck.length) return;
-        var isPeri = state.cardScope === 'peripheral';
         var w = state.cardDeck[state.cardIndex];
+        var isPeri = !!w.isPeri;
         var prevRec = Object.assign({}, getRec(w.id, isPeri));
         state.cardUndoStack.push({ index: state.cardIndex, wordId: w.id, isPeri: isPeri, prevRec: prevRec, addedAs: status });
 
         setWordStatus(w.id, status, status === 'mastered', isPeri);
-        if (status === 'mastered') state.cardSessionStats.ok++;
-        else state.cardSessionStats.weak++;
+        if (status === 'mastered') {
+          state.cardSessionStats.ok++;
+        } else {
+          state.cardSessionStats.weak++;
+          state.cardSessionMissed.push(w);
+        }
 
         var cardEl = document.getElementById('activeFlashcard');
         if (cardEl && animateDir) {
@@ -2512,7 +2966,10 @@
           saveProgress();
         }
         if (last.addedAs === 'mastered' && state.cardSessionStats.ok > 0) state.cardSessionStats.ok--;
-        if (last.addedAs === 'weak' && state.cardSessionStats.weak > 0) state.cardSessionStats.weak--;
+        if (last.addedAs === 'weak') {
+          if (state.cardSessionStats.weak > 0) state.cardSessionStats.weak--;
+          state.cardSessionMissed.pop();
+        }
         state.cardIndex = last.index;
         state.cardFlipped = false;
         renderCardStage();
@@ -3068,6 +3525,16 @@
           renderHome();
         });
 
+        // Home: 範囲指定スワイプ暗記へジャンプ
+        document.getElementById('homeOpenRangeSwipe').addEventListener('click', function () {
+          state.cardScope = 'range';
+          state.rangeBook = state.homeBook;
+          state.cardTarget = 'all';
+          state.rangePanelOpen = true;
+          buildCardDeck(false);
+          switchTab('cards');
+        });
+
         // Home: 見出し語 quick buttons & unit toggle
         document.getElementById('quickSwipeTodo').addEventListener('click', function () {
           state.cardScope = 'headword'; state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'todo';
@@ -3120,8 +3587,14 @@
         var cardScopeBtns = document.querySelectorAll('#cardScopeSwitch .scope-btn');
         for (var cs = 0; cs < cardScopeBtns.length; cs++) {
           cardScopeBtns[cs].addEventListener('click', function () {
-            state.cardScope = this.getAttribute('data-scope');
+            var nextScope = this.getAttribute('data-scope');
+            var prevScope = state.cardScope;
+            state.cardScope = nextScope;
             state.cardUnit = 'ALL';
+            if (nextScope === 'range' && prevScope !== 'range') {
+              state.cardTarget = 'all';
+              state.rangePanelOpen = true;
+            }
             buildCardDeck(false);
           });
         }
@@ -3131,6 +3604,74 @@
         document.getElementById('cardUnitSelect').addEventListener('change', function () {
           state.cardUnit = this.value; buildCardDeck(false);
         });
+
+        // Range Swipe Controls
+        document.getElementById('btnToggleRangePanel').addEventListener('click', function () {
+          state.rangePanelOpen = true;
+          syncRangeUI();
+        });
+        document.getElementById('btnCloseRangePanel').addEventListener('click', function () {
+          state.rangePanelOpen = false;
+          syncRangeUI();
+        });
+        var rkBtns = document.querySelectorAll('#rangeKindSeg .rseg-btn');
+        for (var rk = 0; rk < rkBtns.length; rk++) {
+          rkBtns[rk].addEventListener('click', function () {
+            state.rangeKind = this.getAttribute('data-rkind');
+            buildCardDeck(false);
+          });
+        }
+        document.getElementById('rangeBookSelect').addEventListener('change', function () {
+          state.rangeBook = this.value;
+          state.rangeStartDay = '';
+          state.rangeEndDay = '';
+          buildCardDeck(false);
+        });
+        var rbBtns = document.querySelectorAll('#rangeBySeg .rseg-btn');
+        for (var rb = 0; rb < rbBtns.length; rb++) {
+          rbBtns[rb].addEventListener('click', function () {
+            state.rangeBy = this.getAttribute('data-rby');
+            buildCardDeck(false);
+          });
+        }
+        document.getElementById('rangeStartDay').addEventListener('change', function () {
+          state.rangeStartDay = this.value;
+          buildCardDeck(false);
+        });
+        document.getElementById('rangeEndDay').addEventListener('change', function () {
+          state.rangeEndDay = this.value;
+          buildCardDeck(false);
+        });
+        document.getElementById('rangeStartNum').addEventListener('input', function () {
+          state.rangeStartNum = this.value;
+          buildCardDeck(false);
+        });
+        document.getElementById('rangeEndNum').addEventListener('input', function () {
+          state.rangeEndNum = this.value;
+          buildCardDeck(false);
+        });
+        var rcBtns = document.querySelectorAll('#rangeCountGrid .count-btn');
+        for (var rc = 0; rc < rcBtns.length; rc++) {
+          rcBtns[rc].addEventListener('click', function () {
+            state.rangeCount = parseInt(this.getAttribute('data-rcount'), 10) || 30;
+            buildCardDeck(false);
+          });
+        }
+        var roBtns = document.querySelectorAll('#rangeOrderSeg .rseg-btn');
+        for (var ro = 0; ro < roBtns.length; ro++) {
+          roBtns[ro].addEventListener('click', function () {
+            state.rangeOrder = this.getAttribute('data-rorder');
+            buildCardDeck(false);
+          });
+        }
+        document.getElementById('btnApplyRangeDeck').addEventListener('click', function () {
+          state.rangePanelOpen = false;
+          buildCardDeck(state.rangeOrder === 'random');
+          if (state.cardDeck.length) {
+            showToast('🎯 ' + state.cardDeck.length + '枚でスワイプ開始！');
+          }
+        });
+
         var cChips = document.querySelectorAll('#cardTargetChips .chip');
         for (var c = 0; c < cChips.length; c++) {
           cChips[c].addEventListener('click', function () {
@@ -3153,8 +3694,8 @@
         document.getElementById('btnSwipeUndo').addEventListener('click', undoCard);
         document.getElementById('btnSwipeSave').addEventListener('click', function () {
           if (state.cardIndex >= state.cardDeck.length) return;
-          var isPeri = state.cardScope === 'peripheral';
           var w = state.cardDeck[state.cardIndex];
+          var isPeri = !!w.isPeri;
           var isSaved = toggleWordSaved(w.id, isPeri);
           showToast(isSaved ? '🔖 保存リストに追加しました' : '保存を解除しました');
           renderCardStage();
@@ -3239,7 +3780,7 @@
         // Manage: Backup & Restore
         document.getElementById('btnCopyBackup').addEventListener('click', function () {
           var payload = JSON.stringify({
-            version: '3.2',
+            version: '3.3',
             exportedAt: new Date().toISOString(),
             progress: state.progress,
             periProgress: state.periProgress
@@ -3258,7 +3799,7 @@
 
         document.getElementById('btnDownloadBackup').addEventListener('click', function () {
           var payload = JSON.stringify({
-            version: '3.2',
+            version: '3.3',
             exportedAt: new Date().toISOString(),
             progress: state.progress,
             periProgress: state.periProgress
@@ -3378,6 +3919,13 @@
 
           rawPacks = loadedPacks;
           compilePacks(rawPacks);
+          if (state.words.length) {
+            var maxN = state.words.reduce(function (acc, w) {
+              var n = parseInt(w.num, 10) || 0;
+              return n > acc ? n : acc;
+            }, 0);
+            if (maxN > 0) state.rangeEndNum = maxN;
+          }
           updateHeaderBadge();
           renderHome();
           buildCardDeck(false);
