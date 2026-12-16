@@ -37,6 +37,10 @@
       --accent-hover: #1d4ed8;
       --accent-soft: rgba(37, 99, 235, 0.11);
       --accent-text: #1d4ed8;
+      --peri: #7c3aed;
+      --peri-soft: rgba(124, 58, 237, 0.12);
+      --peri-text: #6d28d9;
+      --peri-border: rgba(124, 58, 237, 0.35);
       --ok: #10b981;
       --ok-soft: rgba(16, 185, 129, 0.13);
       --ok-text: #047857;
@@ -74,6 +78,10 @@
       --accent-hover: #60a5fa;
       --accent-soft: rgba(59, 130, 246, 0.18);
       --accent-text: #60a5fa;
+      --peri: #9333ea;
+      --peri-soft: rgba(168, 85, 247, 0.18);
+      --peri-text: #c084fc;
+      --peri-border: rgba(168, 85, 247, 0.42);
       --ok: #10b981;
       --ok-soft: rgba(16, 185, 129, 0.17);
       --ok-text: #34d399;
@@ -136,13 +144,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
     }
 
@@ -150,7 +158,7 @@
       width: 30px;
       height: 30px;
       border-radius: 9px;
-      background: linear-gradient(135deg, #2563eb, #6366f1);
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
       color: #fff;
       font-weight: 800;
       font-size: 14px;
@@ -176,12 +184,15 @@
       background: var(--accent-soft);
       color: var(--accent-text);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .theme-btn {
@@ -227,6 +238,14 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .panel-head-accent {
+      border-top: 3px solid var(--accent);
+    }
+
+    .panel-peri-accent {
+      border-top: 3px solid var(--peri);
+    }
+
     .panel-title {
       font-size: 14px;
       font-weight: 800;
@@ -243,6 +262,22 @@
       font-weight: 500;
     }
 
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0 12px;
+    }
+
+    .sub-heading {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
     /* Progress Hero */
     .hero-top {
       display: flex;
@@ -252,14 +287,14 @@
     }
 
     .hero-pct {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1;
     }
 
     .hero-pct span {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-sub);
       margin-left: 2px;
@@ -271,7 +306,7 @@
       background: var(--surface-2);
       overflow: hidden;
       display: flex;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .pb-mastered { background: var(--ok); transition: width 0.35s ease; }
@@ -280,19 +315,20 @@
     .stat-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 7px;
+      margin-bottom: 12px;
     }
 
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
+      border-radius: 11px;
+      padding: 9px 4px;
       text-align: center;
     }
 
     .stat-num {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       line-height: 1.2;
     }
@@ -308,6 +344,7 @@
     .c-weak { color: var(--weak-text); }
     .c-save { color: var(--save-text); }
     .c-accent { color: var(--accent-text); }
+    .c-peri { color: var(--peri-text); }
 
     /* Buttons */
     .btn {
@@ -315,9 +352,9 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 11px 14px;
+      padding: 11px 12px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -332,6 +369,18 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
+    }
+
+    .btn-peri {
+      background: var(--peri);
+      border-color: var(--peri);
+      color: #ffffff;
+    }
+
+    .btn-peri-soft {
+      background: var(--peri-soft);
+      border-color: var(--peri-border);
+      color: var(--peri-text);
     }
 
     .btn-ok {
@@ -353,7 +402,7 @@
     }
 
     .btn-sm {
-      padding: 7px 11px;
+      padding: 6px 10px;
       font-size: 12px;
       border-radius: 9px;
     }
@@ -362,6 +411,38 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+    }
+
+    /* 2-way Scope Switch (見出し語 / 周辺難語) */
+    .scope-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .scope-btn {
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-sub);
+      text-align: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .scope-btn.active-head {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .scope-btn.active-peri {
+      background: var(--peri);
+      color: #ffffff;
     }
 
     /* Filter Chips & Selects */
@@ -413,6 +494,12 @@
       color: #ffffff;
     }
 
+    .chip.active-peri {
+      background: var(--peri);
+      border-color: var(--peri);
+      color: #ffffff;
+    }
+
     .chip.active-save {
       background: var(--save);
       border-color: var(--save);
@@ -430,7 +517,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 11px;
       text-align: left;
       transition: border-color 0.15s ease, transform 0.1s ease;
     }
@@ -438,6 +525,10 @@
     .unit-card:active {
       transform: scale(0.98);
       border-color: var(--accent);
+    }
+
+    .unit-card.peri-unit:active {
+      border-color: var(--peri);
     }
 
     .unit-head {
@@ -456,6 +547,10 @@
       font-size: 11px;
       font-weight: 800;
       color: var(--accent-text);
+    }
+
+    .unit-pct.peri-pct {
+      color: var(--peri-text);
     }
 
     .unit-bar {
@@ -491,7 +586,7 @@
 
     .swipe-stage {
       position: relative;
-      min-height: 410px;
+      min-height: 400px;
       margin-bottom: 14px;
       touch-action: pan-y;
     }
@@ -501,8 +596,8 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 22px;
-      min-height: 410px;
-      max-height: 62vh;
+      min-height: 400px;
+      max-height: 60vh;
       overflow-y: auto;
       padding: 18px 18px 22px;
       box-shadow: var(--shadow-card);
@@ -511,6 +606,10 @@
       will-change: transform;
       display: flex;
       flex-direction: column;
+    }
+
+    .flashcard.peri-card {
+      border-color: var(--peri-border);
     }
 
     .swipe-stamp {
@@ -574,6 +673,18 @@
       color: var(--accent-text);
     }
 
+    .badge-peri {
+      background: var(--peri-soft);
+      border-color: transparent;
+      color: var(--peri-text);
+    }
+
+    .badge-focus {
+      background: var(--save-soft);
+      border-color: transparent;
+      color: var(--save-text);
+    }
+
     .badge-weak {
       background: var(--weak-soft);
       border-color: transparent;
@@ -616,16 +727,16 @@
     }
 
     .card-word {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 900;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.18;
       word-break: break-word;
       margin-bottom: 8px;
     }
 
     .card-phonetic {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--text-sub);
       margin-bottom: 18px;
     }
@@ -660,10 +771,11 @@
     .card-back-word {
       font-size: 22px;
       font-weight: 900;
+      word-break: break-word;
     }
 
     .meaning-box {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
       line-height: 1.5;
       margin-bottom: 12px;
@@ -698,6 +810,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .section-lbl.peri-lbl {
+      color: var(--peri-text);
     }
 
     .ex-en {
@@ -944,6 +1060,7 @@
     .list-word {
       font-size: 16px;
       font-weight: 800;
+      word-break: break-word;
     }
 
     .list-meaning {
@@ -1168,13 +1285,15 @@
   <main class="app-main">
     <!-- HOME TAB -->
     <section id="tab-home" class="tab-view active">
-      <div class="panel">
+      <div class="filter-row" style="margin-bottom:12px;">
+        <select id="homeBookSelect" class="select-pill"></select>
+      </div>
+
+      <!-- 枠1：見出し語 -->
+      <div class="panel panel-head-accent">
         <div class="panel-title">
-          <span>学習ダッシュボード</span>
+          <span>📘 ピナクル見出し語</span>
           <span class="panel-sub" id="homeBookLabel">全教材</span>
-        </div>
-        <div class="filter-row">
-          <select id="homeBookSelect" class="select-pill"></select>
         </div>
         <div class="hero-top">
           <div>
@@ -1205,29 +1324,76 @@
             <div class="stat-lbl">🔖 保存済み</div>
           </div>
         </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title"><span>すぐ始める</span></div>
         <div class="quick-actions">
           <button class="btn btn-primary" type="button" id="quickSwipeTodo">⚡ 未習得スワイプ</button>
           <button class="btn btn-weak" type="button" id="quickSwipeWeak">🔥 覚えてない復習</button>
           <button class="btn btn-save" type="button" id="quickSwipeSaved">🔖 保存済み集中</button>
           <button class="btn" type="button" id="quickQuizStart">📝 4択テスト</button>
         </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">
-          <span>DAY・単元別進捗</span>
-          <span class="panel-sub">タップで単語帳へ</span>
+        <div class="section-divider"></div>
+        <div class="sub-heading">
+          <span>DAY・単元別進捗（見出し語）</span>
+          <button class="btn btn-sm" type="button" id="toggleHeadUnitsBtn">折りたたむ ▴</button>
         </div>
         <div class="unit-grid" id="homeUnitGrid"></div>
+      </div>
+
+      <!-- 枠2：周辺難語 -->
+      <div class="panel panel-peri-accent">
+        <div class="panel-title">
+          <span class="c-peri">✨ 周辺難語（併せて覚えたい・注目語）</span>
+          <span class="panel-sub" id="homePeriLabel">独立カウント</span>
+        </div>
+        <div class="hero-top">
+          <div>
+            <div class="panel-sub">習得率（覚えてる）</div>
+            <div class="hero-pct" id="homePeriPct">0<span>%</span></div>
+          </div>
+          <div class="panel-sub" id="homePeriRatio">0 / 0 語</div>
+        </div>
+        <div class="progress-bar-track">
+          <div class="pb-mastered" id="pbPeriMastered" style="width:0%"></div>
+          <div class="pb-weak" id="pbPeriWeak" style="width:0%"></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num c-ok" id="statPeriMastered">0</div>
+            <div class="stat-lbl">覚えてる</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num c-weak" id="statPeriWeak">0</div>
+            <div class="stat-lbl">覚えてない</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statPeriUnseen">0</div>
+            <div class="stat-lbl">未学習</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num c-save" id="statPeriSaved">0</div>
+            <div class="stat-lbl">🔖 保存済み</div>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button class="btn btn-peri" type="button" id="quickPeriSwipeTodo">⚡ 未習得スワイプ</button>
+          <button class="btn btn-weak" type="button" id="quickPeriSwipeWeak">🔥 覚えてない復習</button>
+          <button class="btn btn-save" type="button" id="quickPeriSwipeSaved">🔖 保存済み集中</button>
+          <button class="btn btn-peri-soft" type="button" id="quickPeriQuizStart">📝 周辺難語テスト</button>
+        </div>
+        <div class="section-divider"></div>
+        <div class="sub-heading">
+          <span>DAY・単元別進捗（周辺難語）</span>
+          <button class="btn btn-sm" type="button" id="togglePeriUnitsBtn">折りたたむ ▴</button>
+        </div>
+        <div class="unit-grid" id="homePeriUnitGrid"></div>
       </div>
     </section>
 
     <!-- CARDS TAB -->
     <section id="tab-cards" class="tab-view">
+      <div class="scope-switch" id="cardScopeSwitch">
+        <button class="scope-btn active-head" data-scope="headword" type="button">📘 見出し語</button>
+        <button class="scope-btn" data-scope="peripheral" type="button">✨ 周辺難語</button>
+      </div>
       <div class="filter-row">
         <select id="cardBookSelect" class="select-pill"></select>
         <select id="cardUnitSelect" class="select-pill"></select>
@@ -1319,6 +1485,10 @@
 
     <!-- LIST & RED SHEET TAB -->
     <section id="tab-list" class="tab-view">
+      <div class="scope-switch" id="listScopeSwitch">
+        <button class="scope-btn active-head" data-scope="headword" type="button">📘 見出し語</button>
+        <button class="scope-btn" data-scope="peripheral" type="button">✨ 周辺難語</button>
+      </div>
       <div class="panel" style="padding:12px;">
         <input id="listSearchInput" class="search-input" type="search" placeholder="検索（英単語・意味・関連語・注目語・メモ）" />
         <div class="filter-row">
@@ -1365,7 +1535,7 @@
 
       <div class="panel">
         <div class="panel-title"><span>学習履歴＆保存リストのバックアップ</span></div>
-        <div class="panel-sub" style="margin-bottom:10px;">覚えてる／覚えてない・🔖保存済みリストをJSONで保存・復元できます。</div>
+        <div class="panel-sub" style="margin-bottom:10px;">見出し語・周辺難語それぞれの「覚えてる／覚えてない」「🔖保存済み」をJSONで保存・復元できます。</div>
         <div class="filter-row">
           <button class="btn btn-primary" id="btnCopyBackup" type="button" style="flex:1;">📋 バックアップをコピー</button>
           <button class="btn" id="btnDownloadBackup" type="button" style="flex:1;">⬇ JSON保存</button>
@@ -1383,7 +1553,10 @@
 
       <div class="panel">
         <div class="panel-title"><span>データリセット</span></div>
-        <button class="btn btn-weak btn-block" id="btnResetProgress" type="button">🗑 学習履歴と保存リストを初期化</button>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn-weak btn-block" id="btnResetHeadProgress" type="button">🗑 見出し語の履歴・保存を初期化</button>
+          <button class="btn btn-weak btn-block" id="btnResetPeriProgress" type="button">🗑 周辺難語の履歴・保存を初期化</button>
+        </div>
       </div>
     </section>
   </main>
@@ -1422,6 +1595,7 @@
       /* ========= Constants & Global Pack Registry ========= */
       var THEME_KEY = 'tango_theme_pref';
       var PROGRESS_KEY = 'tango_progress_v3';
+      var PERI_PROGRESS_KEY = 'tango_peri_progress_v1';
       var PACK_CACHE_KEY = 'tango_packs_cache_v31';
       var CUSTOM_PACKS_KEY = 'tango_custom_packs_v31';
 
@@ -1442,13 +1616,17 @@
         books: [],
         words: [],
         wordMap: {},
+        periWords: [],
+        periMap: {},
         loadedFiles: [],
-        progress: {},        // { [wordId]: { status: 'unseen'|'weak'|'mastered', saved: bool, correctCount, wrongCount, lastStudied } }
-        legacyKey: null,
-        legacyWrapper: null,
+        progress: {},        // Headwords: { [wordId]: { status, saved, correctCount, wrongCount, lastStudied } }
+        periProgress: {},    // Peripheral words: { [periId]: { status, saved, correctCount, wrongCount, lastStudied } }
         activeTab: 'home',
         homeBook: 'ALL',
+        showHeadUnits: true,
+        showPeriUnits: true,
         // Cards
+        cardScope: 'headword', // 'headword' | 'peripheral'
         cardBook: 'ALL',
         cardUnit: 'ALL',
         cardTarget: 'todo',
@@ -1468,6 +1646,7 @@
         quizAnswered: false,
         quizResults: [],
         // List
+        listScope: 'headword', // 'headword' | 'peripheral'
         listBook: 'ALL',
         listUnit: 'ALL',
         listStatus: 'all',
@@ -1550,14 +1729,23 @@
         return m ? parseInt(m[1], 10) : 9999;
       }
 
+      function cleanTextForSpeech(text) {
+        return String(text || '')
+          .replace(/\[[^\]]*\]/g, '')
+          .replace(/\([^)]*\)/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
       function speak(text, rate) {
-        if (!text || !('speechSynthesis' in window)) {
+        var cleaned = cleanTextForSpeech(text);
+        if (!cleaned || !('speechSynthesis' in window)) {
           showToast('音声読み上げに対応していません');
           return;
         }
         try {
           window.speechSynthesis.cancel();
-          var u = new SpeechSynthesisUtterance(text);
+          var u = new SpeechSynthesisUtterance(cleaned);
           u.lang = 'en-US';
           u.rate = rate || 1.0;
           window.speechSynthesis.speak(u);
@@ -1587,7 +1775,7 @@
         return escHtml(replaced);
       }
 
-      /* ========= Smart LocalStorage Auto-Migration & Persistence ========= */
+      /* ========= Progress Persistence (Separate for Headwords & Peripheral) ========= */
       function normalizeEntry(raw) {
         if (!raw || typeof raw !== 'object') {
           return { status: 'unseen', saved: false, correctCount: 0, wrongCount: 0, lastStudied: null };
@@ -1604,34 +1792,31 @@
         };
       }
 
-      function hasWordKeys(obj) {
+      function hasHeadWordKeys(obj) {
         if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
         var keys = Object.keys(obj);
         for (var i = 0; i < keys.length; i++) {
-          if (/^(pinnacle|idiomatic|extra)-/.test(keys[i])) return true;
+          if (/^(pinnacle|idiomatic|extra)-/.test(keys[i]) && keys[i].indexOf('::') === -1) return true;
         }
         return false;
       }
 
       function loadProgressWithAutoMigration() {
         var merged = {};
-        // 1. Scan ALL localStorage keys to inherit existing Ver 2 / Ver 3 progress & bookmarks seamlessly
         try {
           var allKeys = Object.keys(localStorage);
           for (var i = 0; i < allKeys.length; i++) {
             var key = allKeys[i];
-            if (key === THEME_KEY || key === PACK_CACHE_KEY || key === CUSTOM_PACKS_KEY) continue;
+            if (key === THEME_KEY || key === PERI_PROGRESS_KEY || key === PACK_CACHE_KEY || key === CUSTOM_PACKS_KEY) continue;
             var rawStr = localStorage.getItem(key);
             if (!rawStr || (rawStr[0] !== '{' && rawStr[0] !== '[')) continue;
             var parsed = null;
             try { parsed = JSON.parse(rawStr); } catch (e) { continue; }
             if (!parsed || typeof parsed !== 'object') continue;
 
-            // Case A: Direct map { "pinnacle-001": { status, saved... } }
-            if (hasWordKeys(parsed)) {
-              if (key !== PROGRESS_KEY && !state.legacyKey) state.legacyKey = key;
+            if (hasHeadWordKeys(parsed)) {
               Object.keys(parsed).forEach(function (wid) {
-                if (/^(pinnacle|idiomatic|extra)-/.test(wid)) {
+                if (/^(pinnacle|idiomatic|extra)-/.test(wid) && wid.indexOf('::') === -1) {
                   var e = normalizeEntry(parsed[wid]);
                   if (!merged[wid] || key === PROGRESS_KEY) {
                     merged[wid] = e;
@@ -1643,11 +1828,10 @@
               });
             }
 
-            // Case B: Nested wrapper { progress / records / statuses / state: {...}, saved / bookmarks: [...] }
             var nestedMap = parsed.progress || parsed.records || parsed.statuses || parsed.state;
-            if (hasWordKeys(nestedMap)) {
+            if (hasHeadWordKeys(nestedMap)) {
               Object.keys(nestedMap).forEach(function (wid) {
-                if (/^(pinnacle|idiomatic|extra)-/.test(wid)) {
+                if (/^(pinnacle|idiomatic|extra)-/.test(wid) && wid.indexOf('::') === -1) {
                   var e = normalizeEntry(nestedMap[wid]);
                   if (!merged[wid] || key === PROGRESS_KEY) {
                     merged[wid] = e;
@@ -1659,18 +1843,17 @@
               });
             }
 
-            // Case C: Separate bookmarks array/map
             var savedList = parsed.saved || parsed.bookmarks || (Array.isArray(parsed) && parsed.length && typeof parsed[0] === 'string' && /^(pinnacle|idiomatic|extra)-/.test(parsed[0]) ? parsed : null);
             if (Array.isArray(savedList)) {
               savedList.forEach(function (wid) {
-                if (typeof wid === 'string' && /^(pinnacle|idiomatic|extra)-/.test(wid)) {
+                if (typeof wid === 'string' && /^(pinnacle|idiomatic|extra)-/.test(wid) && wid.indexOf('::') === -1) {
                   if (!merged[wid]) merged[wid] = normalizeEntry(null);
                   merged[wid].saved = true;
                 }
               });
-            } else if (savedList && typeof savedList === 'object' && hasWordKeys(savedList)) {
+            } else if (savedList && typeof savedList === 'object' && hasHeadWordKeys(savedList)) {
               Object.keys(savedList).forEach(function (wid) {
-                if (savedList[wid]) {
+                if (savedList[wid] && wid.indexOf('::') === -1) {
                   if (!merged[wid]) merged[wid] = normalizeEntry(null);
                   merged[wid].saved = true;
                 }
@@ -1679,20 +1862,36 @@
           }
         } catch (e) {}
 
-        // Ensure canonical key takes priority if already present
         try {
           var canonicalRaw = localStorage.getItem(PROGRESS_KEY);
           if (canonicalRaw) {
             var canonical = JSON.parse(canonicalRaw);
             if (canonical && typeof canonical === 'object') {
               Object.keys(canonical).forEach(function (wid) {
-                merged[wid] = normalizeEntry(canonical[wid]);
+                if (wid.indexOf('::') === -1) {
+                  merged[wid] = normalizeEntry(canonical[wid]);
+                }
               });
             }
           }
         } catch (e) {}
 
         state.progress = merged;
+
+        // Load independent peripheral progress
+        var periMerged = {};
+        try {
+          var periRaw = localStorage.getItem(PERI_PROGRESS_KEY);
+          if (periRaw) {
+            var pParsed = JSON.parse(periRaw);
+            if (pParsed && typeof pParsed === 'object') {
+              Object.keys(pParsed).forEach(function (pid) {
+                periMerged[pid] = normalizeEntry(pParsed[pid]);
+              });
+            }
+          }
+        } catch (e) {}
+        state.periProgress = periMerged;
       }
 
       function saveProgress() {
@@ -1701,10 +1900,17 @@
         } catch (e) {}
       }
 
-      function getRec(wordId) {
-        if (!state.progress[wordId]) {
-          var w = state.wordMap[wordId];
-          state.progress[wordId] = {
+      function savePeriProgress() {
+        try {
+          localStorage.setItem(PERI_PROGRESS_KEY, JSON.stringify(state.periProgress));
+        } catch (e) {}
+      }
+
+      function getRec(id, isPeri) {
+        var store = isPeri ? state.periProgress : state.progress;
+        if (!store[id]) {
+          var w = isPeri ? null : state.wordMap[id];
+          store[id] = {
             status: (w && w.initialWeak) ? 'weak' : 'unseen',
             saved: false,
             correctCount: 0,
@@ -1712,22 +1918,24 @@
             lastStudied: null
           };
         }
-        return state.progress[wordId];
+        return store[id];
       }
 
-      function setWordStatus(wordId, status, isCorrect) {
-        var rec = getRec(wordId);
+      function setWordStatus(id, status, isCorrect, isPeri) {
+        var rec = getRec(id, isPeri);
         rec.status = status;
         rec.lastStudied = new Date().toISOString();
         if (isCorrect === true) rec.correctCount += 1;
         if (isCorrect === false) rec.wrongCount += 1;
-        saveProgress();
+        if (isPeri) savePeriProgress();
+        else saveProgress();
       }
 
-      function toggleWordSaved(wordId) {
-        var rec = getRec(wordId);
+      function toggleWordSaved(id, isPeri) {
+        var rec = getRec(id, isPeri);
         rec.saved = !rec.saved;
-        saveProgress();
+        if (isPeri) savePeriProgress();
+        else saveProgress();
         return rec.saved;
       }
 
@@ -1748,6 +1956,16 @@
           setTimeout(finish, 4000);
           document.head.appendChild(s);
         });
+      }
+
+      function makePeriId(bookId, term, fallbackNum, usedIds) {
+        var slug = term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        if (!slug) slug = 'term-' + fallbackNum;
+        var base = 'peri-' + bookId + '-' + slug;
+        if (!usedIds[base]) return base;
+        var idx = 2;
+        while (usedIds[base + '-' + idx]) idx++;
+        return base + '-' + idx;
       }
 
       function compilePacks(packs) {
@@ -1793,14 +2011,64 @@
           return na - nb;
         });
 
+        // Extract independent, deduplicated peripheral words (excluding terms already in headwords of the same book)
+        var headwordKeys = {};
+        words.forEach(function (w) {
+          headwordKeys[w.bookId + '::' + (w.word || '').trim().toLowerCase()] = true;
+        });
+
+        var seenPeriTerms = {};
+        var usedPeriIds = {};
+        var periWords = [];
+        var periMap = {};
+
+        words.forEach(function (w) {
+          var sources = [
+            { kind: 'related', kindLabel: '併せて覚えたい', list: w.related || [] },
+            { kind: 'focus', kindLabel: 'ここにも注目！', list: w.focus || [] }
+          ];
+          sources.forEach(function (src) {
+            src.list.forEach(function (entry) {
+              var term = (entry && entry.word ? entry.word : '').trim();
+              var meaning = (entry && entry.meaning ? entry.meaning : '').trim();
+              if (!term || !meaning) return;
+              var normKey = w.bookId + '::' + term.toLowerCase();
+              if (headwordKeys[normKey]) return;
+              if (seenPeriTerms[normKey]) return;
+              seenPeriTerms[normKey] = true;
+
+              var pid = makePeriId(w.bookId, term, w.num, usedPeriIds);
+              usedPeriIds[pid] = true;
+              var pObj = {
+                id: pid,
+                isPeri: true,
+                bookId: w.bookId,
+                unit: w.unit,
+                num: w.num,
+                word: term,
+                pos: entry.pos || '',
+                meaning: meaning,
+                kind: src.kind,
+                kindLabel: src.kindLabel,
+                parentId: w.id,
+                parentWord: w
+              };
+              periWords.push(pObj);
+              periMap[pid] = pObj;
+            });
+          });
+        });
+
         state.books = books;
         state.words = words;
         state.wordMap = wordMap;
+        state.periWords = periWords;
+        state.periMap = periMap;
         state.loadedFiles = Object.keys(fileMap).sort(function (a, b) {
           return parseUnitOrder(a) - parseUnitOrder(b) || a.localeCompare(b);
         }).map(function (f) { return { file: f, count: fileMap[f] }; });
 
-        // Initialize initialWeak words if unseen
+        // Initialize initialWeak headwords if unseen
         words.forEach(function (w) {
           if (w.initialWeak && !state.progress[w.id]) {
             state.progress[w.id] = {
@@ -1815,11 +2083,13 @@
         saveProgress();
       }
 
-      function getFilteredWords(bookId, unit, target) {
-        return state.words.filter(function (w) {
+      function getFilteredItems(scope, bookId, unit, target) {
+        var isPeri = scope === 'peripheral';
+        var sourceArr = isPeri ? state.periWords : state.words;
+        return sourceArr.filter(function (w) {
           if (bookId && bookId !== 'ALL' && w.bookId !== bookId) return false;
           if (unit && unit !== 'ALL' && w.unit !== unit) return false;
-          var rec = getRec(w.id);
+          var rec = getRec(w.id, isPeri);
           if (target === 'weak') return rec.status === 'weak';
           if (target === 'mastered') return rec.status === 'mastered';
           if (target === 'unseen') return rec.status === 'unseen';
@@ -1829,9 +2099,10 @@
         });
       }
 
-      function getUnitsForBook(bookId) {
+      function getUnitsForScope(scope, bookId) {
+        var sourceArr = scope === 'peripheral' ? state.periWords : state.words;
         var set = {};
-        state.words.forEach(function (w) {
+        sourceArr.forEach(function (w) {
           if (bookId === 'ALL' || w.bookId === bookId) set[w.unit] = true;
         });
         return Object.keys(set).sort(function (a, b) {
@@ -1849,8 +2120,8 @@
         if (!selectEl.value) selectEl.value = 'ALL';
       }
 
-      function populateUnitSelect(selectEl, bookId, currentVal) {
-        var units = getUnitsForBook(bookId);
+      function populateUnitSelect(selectEl, scope, bookId, currentVal) {
+        var units = getUnitsForScope(scope, bookId);
         var html = '<option value="ALL">すべてのDAY・単元</option>';
         units.forEach(function (u) {
           html += '<option value="' + escHtml(u) + '">' + escHtml(u) + '</option>';
@@ -1879,58 +2150,54 @@
         window.scrollTo(0, 0);
       }
 
-      /* ========= HOME RENDER ========= */
-      function renderHome() {
-        var bookSel = document.getElementById('homeBookSelect');
-        populateBookSelect(bookSel, state.homeBook);
-        state.homeBook = bookSel.value;
-
-        var bObj = state.books.find(function (b) { return b.id === state.homeBook; });
-        document.getElementById('homeBookLabel').textContent = bObj ? bObj.name : '全教材';
-
-        var pool = getFilteredWords(state.homeBook, 'ALL', 'all');
+      /* ========= HOME RENDER (2 Separate Panels: 見出し語 & 周辺難語) ========= */
+      function renderScopeStats(scope, bookId, ids) {
+        var isPeri = scope === 'peripheral';
+        var pool = getFilteredItems(scope, bookId, 'ALL', 'all');
         var total = pool.length;
         var mastered = 0, weak = 0, unseen = 0, saved = 0;
         pool.forEach(function (w) {
-          var rec = getRec(w.id);
+          var rec = getRec(w.id, isPeri);
           if (rec.status === 'mastered') mastered++;
           else if (rec.status === 'weak') weak++;
           else unseen++;
           if (rec.saved) saved++;
         });
-
         var pct = total ? Math.round((mastered / total) * 100) : 0;
-        document.getElementById('homePct').innerHTML = pct + '<span>%</span>';
-        document.getElementById('homeRatio').textContent = mastered + ' / ' + total + ' 語';
-        document.getElementById('pbMastered').style.width = (total ? (mastered / total * 100) : 0) + '%';
-        document.getElementById('pbWeak').style.width = (total ? (weak / total * 100) : 0) + '%';
-        document.getElementById('statMastered').textContent = mastered;
-        document.getElementById('statWeak').textContent = weak;
-        document.getElementById('statUnseen').textContent = unseen;
-        document.getElementById('statSaved').textContent = saved;
+        document.getElementById(ids.pct).innerHTML = pct + '<span>%</span>';
+        document.getElementById(ids.ratio).textContent = mastered + ' / ' + total + ' 語';
+        document.getElementById(ids.pbM).style.width = (total ? (mastered / total * 100) : 0) + '%';
+        document.getElementById(ids.pbW).style.width = (total ? (weak / total * 100) : 0) + '%';
+        document.getElementById(ids.stM).textContent = mastered;
+        document.getElementById(ids.stW).textContent = weak;
+        document.getElementById(ids.stU).textContent = unseen;
+        document.getElementById(ids.stS).textContent = saved;
+      }
 
-        var units = getUnitsForBook(state.homeBook);
-        var grid = document.getElementById('homeUnitGrid');
+      function renderHomeUnitGrid(scope, bookId, gridEl, isVisible) {
+        gridEl.style.display = isVisible ? 'grid' : 'none';
+        if (!isVisible) return;
+        var isPeri = scope === 'peripheral';
+        var units = getUnitsForScope(scope, bookId);
         if (!units.length) {
-          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">単語データが見つかりません。<br>pinnacle_day1.js などが同じフォルダにあるか確認してください。</div>';
+          gridEl.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:18px;">データが見つかりません。</div>';
           return;
         }
-
         var html = '';
         units.forEach(function (u) {
-          var uw = getFilteredWords(state.homeBook, u, 'all');
+          var uw = getFilteredItems(scope, bookId, u, 'all');
           var um = 0, uwk = 0, usv = 0;
           uw.forEach(function (w) {
-            var r = getRec(w.id);
+            var r = getRec(w.id, isPeri);
             if (r.status === 'mastered') um++;
             if (r.status === 'weak') uwk++;
             if (r.saved) usv++;
           });
           var upct = uw.length ? Math.round((um / uw.length) * 100) : 0;
-          html += '<button class="unit-card" type="button" data-unit="' + escHtml(u) + '">' +
+          html += '<button class="unit-card ' + (isPeri ? 'peri-unit' : '') + '" type="button" data-unit="' + escHtml(u) + '">' +
             '<div class="unit-head">' +
               '<span class="unit-name">' + escHtml(u) + '</span>' +
-              '<span class="unit-pct">' + upct + '%</span>' +
+              '<span class="unit-pct ' + (isPeri ? 'peri-pct' : '') + '">' + upct + '%</span>' +
             '</div>' +
             '<div class="unit-bar"><div class="unit-bar-fill" style="width:' + upct + '%"></div></div>' +
             '<div class="unit-meta">' +
@@ -1939,11 +2206,12 @@
             '</div>' +
           '</button>';
         });
-        grid.innerHTML = html;
+        gridEl.innerHTML = html;
 
-        var unitCards = grid.querySelectorAll('.unit-card');
-        for (var i = 0; i < unitCards.length; i++) {
-          unitCards[i].addEventListener('click', function () {
+        var cards = gridEl.querySelectorAll('.unit-card');
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].addEventListener('click', function () {
+            state.cardScope = scope;
             state.cardBook = state.homeBook;
             state.cardUnit = this.getAttribute('data-unit');
             state.cardTarget = 'todo';
@@ -1953,25 +2221,65 @@
         }
       }
 
-      /* ========= FLASHCARDS (SWIPE & FLIP) ========= */
+      function renderHome() {
+        var bookSel = document.getElementById('homeBookSelect');
+        populateBookSelect(bookSel, state.homeBook);
+        state.homeBook = bookSel.value;
+
+        var bObj = state.books.find(function (b) { return b.id === state.homeBook; });
+        document.getElementById('homeBookLabel').textContent = bObj ? bObj.name : '全教材';
+
+        // 1. 見出し語ダッシュボード
+        renderScopeStats('headword', state.homeBook, {
+          pct: 'homePct', ratio: 'homeRatio', pbM: 'pbMastered', pbW: 'pbWeak',
+          stM: 'statMastered', stW: 'statWeak', stU: 'statUnseen', stS: 'statSaved'
+        });
+        document.getElementById('toggleHeadUnitsBtn').textContent = state.showHeadUnits ? '折りたたむ ▴' : 'DAY別を開く ▾';
+        renderHomeUnitGrid('headword', state.homeBook, document.getElementById('homeUnitGrid'), state.showHeadUnits);
+
+        // 2. 周辺難語ダッシュボード
+        renderScopeStats('peripheral', state.homeBook, {
+          pct: 'homePeriPct', ratio: 'homePeriRatio', pbM: 'pbPeriMastered', pbW: 'pbPeriWeak',
+          stM: 'statPeriMastered', stW: 'statPeriWeak', stU: 'statPeriUnseen', stS: 'statPeriSaved'
+        });
+        document.getElementById('togglePeriUnitsBtn').textContent = state.showPeriUnits ? '折りたたむ ▴' : 'DAY別を開く ▾';
+        renderHomeUnitGrid('peripheral', state.homeBook, document.getElementById('homePeriUnitGrid'), state.showPeriUnits);
+      }
+
+      /* ========= FLASHCARDS (SWIPE & FLIP for BOTH 見出し語 & 周辺難語) ========= */
+      function syncScopeButtons(containerId, activeScope) {
+        var btns = document.querySelectorAll('#' + containerId + ' .scope-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var s = btns[i].getAttribute('data-scope');
+          btns[i].classList.remove('active-head', 'active-peri');
+          if (s === activeScope) {
+            btns[i].classList.add(s === 'peripheral' ? 'active-peri' : 'active-head');
+          }
+        }
+      }
+
       function buildCardDeck(doShuffle) {
+        syncScopeButtons('cardScopeSwitch', state.cardScope);
+        var isPeri = state.cardScope === 'peripheral';
+
         var bookSel = document.getElementById('cardBookSelect');
         var unitSel = document.getElementById('cardUnitSelect');
         populateBookSelect(bookSel, state.cardBook);
         state.cardBook = bookSel.value;
-        populateUnitSelect(unitSel, state.cardBook, state.cardUnit);
+        populateUnitSelect(unitSel, state.cardScope, state.cardBook, state.cardUnit);
         state.cardUnit = unitSel.value;
 
         var chips = document.querySelectorAll('#cardTargetChips .chip');
         for (var i = 0; i < chips.length; i++) {
           var t = chips[i].getAttribute('data-target');
-          chips[i].classList.remove('active', 'active-save');
+          chips[i].classList.remove('active', 'active-peri', 'active-save');
           if (t === state.cardTarget) {
-            chips[i].classList.add(t === 'saved' ? 'active-save' : 'active');
+            if (t === 'saved') chips[i].classList.add('active-save');
+            else chips[i].classList.add(isPeri ? 'active-peri' : 'active');
           }
         }
 
-        var deck = getFilteredWords(state.cardBook, state.cardUnit, state.cardTarget);
+        var deck = getFilteredItems(state.cardScope, state.cardBook, state.cardUnit, state.cardTarget);
         state.cardDeck = doShuffle ? shuffleArr(deck) : deck;
         state.cardIndex = 0;
         state.cardFlipped = false;
@@ -1980,7 +2288,7 @@
         renderCardStage();
       }
 
-      function renderWordDetailBlocks(w, compact) {
+      function renderWordDetailBlocks(w) {
         var html = '';
         if (w.memo) {
           html += '<div class="memo-note">✏️ メモ：' + escHtml(w.memo) + '</div>';
@@ -2021,7 +2329,44 @@
         return html;
       }
 
+      function renderPeriDetailBlocks(p) {
+        var parent = p.parentWord;
+        var html = '';
+        if (parent) {
+          html += '<div class="section-box">' +
+            '<div class="section-lbl peri-lbl">' +
+              '<span>収録元の見出し語（' + escHtml(parent.unit) + ' #' + escHtml(parent.num) + '）</span>' +
+              '<button class="btn btn-sm js-speak-ex" type="button" data-text="' + escHtml(parent.word) + '">🔊 見出し語</button>' +
+            '</div>' +
+            '<div style="font-size:15px;font-weight:900;margin-bottom:3px;">' + escHtml(parent.word) +
+              (parent.phonetic ? ' <span class="panel-sub">' + escHtml(parent.phonetic) + '</span>' : '') +
+            '</div>' +
+            '<div class="ex-ja" style="color:var(--text);">' + escHtml(parent.meaning) + '</div>' +
+          '</div>';
+
+          if (parent.exampleEn) {
+            html += '<div class="section-box">' +
+              '<div class="section-lbl peri-lbl">' +
+                '<span>収録元の例文</span>' +
+                '<button class="btn btn-sm js-speak-ex" type="button" data-text="' + escHtml(parent.exampleEn) + '">🔊 例文</button>' +
+              '</div>' +
+              '<div class="ex-en">' + highlightWordInSentence(parent.exampleEn, p.word) + '</div>' +
+              (parent.exampleJa ? '<div class="ex-ja">' + escHtml(parent.exampleJa) + '</div>' : '') +
+            '</div>';
+          }
+          if (parent.usage) {
+            html += '<div class="section-box">' +
+              '<div class="section-lbl peri-lbl"><span>収録元の語法・ポイント</span></div>' +
+              '<div class="usage-txt">' + escHtml(parent.usage) + '</div>' +
+            '</div>';
+          }
+        }
+        return html;
+      }
+
       function renderCardStage() {
+        syncScopeButtons('cardScopeSwitch', state.cardScope);
+        var isPeri = state.cardScope === 'peripheral';
         var stage = document.getElementById('swipeStage');
         var dock = document.getElementById('cardDock');
         var progText = document.getElementById('cardProgressText');
@@ -2032,8 +2377,8 @@
           dock.style.display = 'none';
           stage.innerHTML = '<div class="panel empty-state">' +
             '<div style="font-size:28px;margin-bottom:8px;">✨</div>' +
-            'この条件に該当する単語はありません。<br>' +
-            '<div style="margin-top:14px;"><button class="btn btn-primary" id="btnShowAllCards" type="button">「すべて」を表示する</button></div>' +
+            'この条件に該当する' + (isPeri ? '周辺難語' : '見出し語') + 'はありません。<br>' +
+            '<div style="margin-top:14px;"><button class="btn ' + (isPeri ? 'btn-peri' : 'btn-primary') + '" id="btnShowAllCards" type="button">「すべて」を表示する</button></div>' +
           '</div>';
           var b = document.getElementById('btnShowAllCards');
           if (b) b.addEventListener('click', function () { state.cardTarget = 'all'; buildCardDeck(false); });
@@ -2045,11 +2390,11 @@
           dock.style.display = 'none';
           stage.innerHTML = '<div class="panel empty-state">' +
             '<div style="font-size:34px;margin-bottom:8px;">🎉</div>' +
-            '<div style="font-size:18px;font-weight:900;color:var(--text);margin-bottom:8px;">1周クリア！</div>' +
+            '<div style="font-size:18px;font-weight:900;color:var(--text);margin-bottom:8px;">' + (isPeri ? '周辺難語 ' : '') + '1周クリア！</div>' +
             '<div style="margin-bottom:16px;">◯ 覚えてる：<strong class="c-ok">' + state.cardSessionStats.ok + '</strong>語 ／ ✕ 覚えてない：<strong class="c-weak">' + state.cardSessionStats.weak + '</strong>語</div>' +
             '<div style="display:flex;flex-direction:column;gap:8px;">' +
               '<button class="btn btn-weak btn-block" id="btnRetryWeakDeck" type="button">🔥 覚えてないだけもう1周</button>' +
-              '<button class="btn btn-primary btn-block" id="btnRestartSameDeck" type="button">↻ 同じ範囲を最初から</button>' +
+              '<button class="btn ' + (isPeri ? 'btn-peri' : 'btn-primary') + ' btn-block" id="btnRestartSameDeck" type="button">↻ 同じ範囲を最初から</button>' +
             '</div>' +
           '</div>';
           document.getElementById('btnRetryWeakDeck').addEventListener('click', function () {
@@ -2063,9 +2408,9 @@
         }
 
         dock.style.display = 'grid';
-        progText.textContent = (state.cardIndex + 1) + ' / ' + total;
+        progText.textContent = (isPeri ? '周辺 ' : '') + (state.cardIndex + 1) + ' / ' + total;
         var w = state.cardDeck[state.cardIndex];
-        var rec = getRec(w.id);
+        var rec = getRec(w.id, isPeri);
 
         var saveBtn = document.getElementById('btnSwipeSave');
         saveBtn.classList.toggle('saved', rec.saved);
@@ -2074,35 +2419,36 @@
           ? '<span class="badge badge-ok">覚えてる</span>'
           : (rec.status === 'weak' ? '<span class="badge badge-weak">覚えてない</span>' : '<span class="badge">未学習</span>');
 
+        var badgesHtml = isPeri
+          ? '<span class="badge ' + (w.kind === 'focus' ? 'badge-focus' : 'badge-peri') + '">' + escHtml(w.kindLabel) + '</span>' +
+            '<span class="badge">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>' +
+            (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
+            stBadge
+          : '<span class="badge badge-book">' + escHtml(w.unit) + '</span>' +
+            '<span class="badge">#' + escHtml(w.num) + '</span>' +
+            (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
+            stBadge;
+
         var innerHtml = '';
         if (!state.cardFlipped) {
           innerHtml =
             '<div class="card-meta-bar">' +
-              '<div class="badge-group">' +
-                '<span class="badge badge-book">' + escHtml(w.unit) + '</span>' +
-                '<span class="badge">#' + escHtml(w.num) + '</span>' +
-                (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
-                stBadge +
-              '</div>' +
+              '<div class="badge-group">' + badgesHtml + '</div>' +
               '<button class="bookmark-icon-btn ' + (rec.saved ? 'saved' : '') + ' js-card-save" type="button" aria-label="保存">' + (rec.saved ? '🔖' : '☆') + '</button>' +
             '</div>' +
             '<div class="card-front-body">' +
               '<div class="card-word">' + escHtml(w.word) + '</div>' +
-              (w.phonetic ? '<div class="card-phonetic">' + escHtml(w.phonetic) + '</div>' : '') +
+              (w.phonetic ? '<div class="card-phonetic">' + escHtml(w.phonetic) + '</div>' : (isPeri && w.parentWord ? '<div class="card-phonetic">収録元：#' + escHtml(w.parentWord.num) + ' ' + escHtml(w.parentWord.word) + '</div>' : '')) +
               '<div class="audio-row">' +
                 '<button class="btn btn-sm js-speak-word" data-rate="1.0" type="button">🔊 通常</button>' +
                 '<button class="btn btn-sm js-speak-word" data-rate="0.75" type="button">🐢 ゆっくり</button>' +
               '</div>' +
             '</div>' +
-            '<div class="tap-hint">タップして意味・例文を見る ／ 左右にスワイプで分類</div>';
+            '<div class="tap-hint">タップして意味を見る ／ 左右にスワイプで分類</div>';
         } else {
           innerHtml =
             '<div class="card-meta-bar">' +
-              '<div class="badge-group">' +
-                '<span class="badge badge-book">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>' +
-                (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
-                stBadge +
-              '</div>' +
+              '<div class="badge-group">' + badgesHtml + '</div>' +
               '<button class="bookmark-icon-btn ' + (rec.saved ? 'saved' : '') + ' js-card-save" type="button" aria-label="保存">' + (rec.saved ? '🔖' : '☆') + '</button>' +
             '</div>' +
             '<div class="card-back-header">' +
@@ -2110,27 +2456,28 @@
               '<button class="btn btn-sm js-speak-word" data-rate="1.0" type="button">🔊</button>' +
             '</div>' +
             '<div class="meaning-box">' + escHtml(w.meaning) + '</div>' +
-            renderWordDetailBlocks(w, false) +
+            (isPeri ? renderPeriDetailBlocks(w) : renderWordDetailBlocks(w)) +
             '<div class="tap-hint" style="margin-top:8px;">タップで表に戻る ／ 左右にスワイプで次へ</div>';
         }
 
         stage.innerHTML =
-          '<div class="flashcard" id="activeFlashcard">' +
+          '<div class="flashcard ' + (isPeri ? 'peri-card' : '') + '" id="activeFlashcard">' +
             '<div class="swipe-stamp stamp-ok" id="stampOk">覚えてる ◯</div>' +
             '<div class="swipe-stamp stamp-weak" id="stampWeak">✕ 覚えてない</div>' +
             innerHtml +
           '</div>';
 
-        bindCardInteractions(w);
+        bindCardInteractions(w, isPeri);
       }
 
       function classifyCurrentCard(status, animateDir) {
         if (state.cardIndex >= state.cardDeck.length) return;
+        var isPeri = state.cardScope === 'peripheral';
         var w = state.cardDeck[state.cardIndex];
-        var prevRec = Object.assign({}, getRec(w.id));
-        state.cardUndoStack.push({ index: state.cardIndex, wordId: w.id, prevRec: prevRec, addedAs: status });
+        var prevRec = Object.assign({}, getRec(w.id, isPeri));
+        state.cardUndoStack.push({ index: state.cardIndex, wordId: w.id, isPeri: isPeri, prevRec: prevRec, addedAs: status });
 
-        setWordStatus(w.id, status, status === 'mastered');
+        setWordStatus(w.id, status, status === 'mastered', isPeri);
         if (status === 'mastered') state.cardSessionStats.ok++;
         else state.cardSessionStats.weak++;
 
@@ -2157,8 +2504,13 @@
           return;
         }
         var last = state.cardUndoStack.pop();
-        state.progress[last.wordId] = last.prevRec;
-        saveProgress();
+        if (last.isPeri) {
+          state.periProgress[last.wordId] = last.prevRec;
+          savePeriProgress();
+        } else {
+          state.progress[last.wordId] = last.prevRec;
+          saveProgress();
+        }
         if (last.addedAs === 'mastered' && state.cardSessionStats.ok > 0) state.cardSessionStats.ok--;
         if (last.addedAs === 'weak' && state.cardSessionStats.weak > 0) state.cardSessionStats.weak--;
         state.cardIndex = last.index;
@@ -2167,11 +2519,10 @@
         showToast('↩ 1つ前のカードに戻しました');
       }
 
-      function bindCardInteractions(w) {
+      function bindCardInteractions(w, isPeri) {
         var cardEl = document.getElementById('activeFlashcard');
         if (!cardEl) return;
 
-        // Audio & save buttons stop propagation so they don't flip the card
         var speakWordBtns = cardEl.querySelectorAll('.js-speak-word');
         for (var i = 0; i < speakWordBtns.length; i++) {
           speakWordBtns[i].addEventListener('click', function (e) {
@@ -2190,26 +2541,22 @@
         for (var k = 0; k < saveBtns.length; k++) {
           saveBtns[k].addEventListener('click', function (e) {
             e.stopPropagation();
-            var isNowSaved = toggleWordSaved(w.id);
+            var isNowSaved = toggleWordSaved(w.id, isPeri);
             showToast(isNowSaved ? '🔖 保存リストに追加しました' : '保存を解除しました');
             renderCardStage();
           });
         }
 
-        // Swipe & Tap logic
         var startX = 0, startY = 0, currentX = 0;
         var dragging = false;
-        var axisLocked = null; // 'x' | 'y'
+        var axisLocked = null;
         var stampOk = document.getElementById('stampOk');
         var stampWeak = document.getElementById('stampWeak');
 
         function onStart(x, y, target) {
           if (target && target.closest('button')) return;
-          startX = x;
-          startY = y;
-          currentX = 0;
-          dragging = true;
-          axisLocked = null;
+          startX = x; startY = y; currentX = 0;
+          dragging = true; axisLocked = null;
           cardEl.style.transition = 'none';
         }
 
@@ -2217,10 +2564,8 @@
           if (!dragging) return;
           var dx = x - startX;
           var dy = y - startY;
-          if (!axisLocked) {
-            if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
-              axisLocked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-            }
+          if (!axisLocked && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+            axisLocked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
           }
           if (axisLocked === 'x') {
             if (e && e.cancelable) e.preventDefault();
@@ -2247,7 +2592,6 @@
               if (stampWeak) stampWeak.style.opacity = 0;
             }
           } else if (!axisLocked) {
-            // Clean tap -> flip
             state.cardFlipped = !state.cardFlipped;
             renderCardStage();
           }
@@ -2274,116 +2618,101 @@
         });
       }
 
-      /* ========= QUIZ (4 MODES) ========= */
+      /* ========= QUIZ (Original 4 Modes, Peripheral linked to periProgress) ========= */
+      function syncQuizModeUI() {
+        var modeCards = document.querySelectorAll('#quizModeGrid .mode-card');
+        for (var x = 0; x < modeCards.length; x++) {
+          modeCards[x].classList.toggle('active', modeCards[x].getAttribute('data-mode') === state.quizMode);
+        }
+      }
+
       function renderQuizSetupFilters() {
+        var scope = state.quizMode === 'peripheral' ? 'peripheral' : 'headword';
         var bSel = document.getElementById('quizBookSelect');
         var uSel = document.getElementById('quizUnitSelect');
         populateBookSelect(bSel, state.quizBook);
         state.quizBook = bSel.value;
-        populateUnitSelect(uSel, state.quizBook, state.quizUnit);
+        populateUnitSelect(uSel, scope, state.quizBook, state.quizUnit);
         state.quizUnit = uSel.value;
+        syncQuizModeUI();
       }
 
-      function generateQuizQuestions(customList) {
-        var pool = customList || getFilteredWords(state.quizBook, state.quizUnit, state.quizTarget);
-        var allWords = state.words;
+      function generateQuizQuestions() {
         var mode = state.quizMode;
         var questions = [];
 
         if (mode === 'meaning') {
+          var pool = getFilteredItems('headword', state.quizBook, state.quizUnit, state.quizTarget);
           pool.forEach(function (w) {
-            var distractors = shuffleArr(allWords.filter(function (x) { return x.id !== w.id; })).slice(0, 3).map(function (x) { return x.meaning; });
+            var distractors = shuffleArr(state.words.filter(function (x) { return x.id !== w.id; })).slice(0, 3).map(function (x) { return x.meaning; });
             if (distractors.length < 3) return;
             questions.push({
-              wordId: w.id,
-              word: w,
+              recId: w.id, isPeri: false, word: w,
               typeLabel: '4択意味クイズ',
-              prompt: w.word,
-              subPrompt: w.phonetic || '',
-              isSentence: false,
-              answer: w.meaning,
+              prompt: w.word, subPrompt: w.phonetic || '',
+              isSentence: false, answer: w.meaning,
+              displayTerm: w.word, displayMeaning: w.meaning,
               options: shuffleArr([w.meaning].concat(distractors))
             });
           });
         } else if (mode === 'cloze') {
-          pool.forEach(function (w) {
+          var cPool = getFilteredItems('headword', state.quizBook, state.quizUnit, state.quizTarget);
+          cPool.forEach(function (w) {
             if (!w.exampleEn) return;
-            var distractors = shuffleArr(allWords.filter(function (x) { return x.id !== w.id; })).slice(0, 3).map(function (x) { return x.word; });
+            var distractors = shuffleArr(state.words.filter(function (x) { return x.id !== w.id; })).slice(0, 3).map(function (x) { return x.word; });
             if (distractors.length < 3) return;
             questions.push({
-              wordId: w.id,
-              word: w,
+              recId: w.id, isPeri: false, word: w,
               typeLabel: '文脈空所補充',
-              prompt: blankWordInSentence(w.exampleEn, w.word),
-              subPrompt: w.exampleJa || '',
-              isSentence: true,
-              answer: w.word,
+              prompt: blankWordInSentence(w.exampleEn, w.word), subPrompt: w.exampleJa || '',
+              isSentence: true, answer: w.word,
+              displayTerm: w.word, displayMeaning: w.meaning,
               options: shuffleArr([w.word].concat(distractors))
             });
           });
         } else if (mode === 'synonym') {
-          var synPool = pool.filter(function (w) { return w.related && w.related.length > 0; });
-          synPool.forEach(function (w) {
+          var sPool = getFilteredItems('headword', state.quizBook, state.quizUnit, state.quizTarget).filter(function (w) { return w.related && w.related.length > 0; });
+          sPool.forEach(function (w) {
             var targetRel = w.related[Math.floor(Math.random() * w.related.length)];
-            var distractors = shuffleArr(allWords.filter(function (x) { return x.id !== w.id; })).slice(0, 3).map(function (x) { return x.word; });
+            var distractors = shuffleArr(state.words.filter(function (x) { return x.id !== w.id; })).slice(0, 3).map(function (x) { return x.word; });
             if (distractors.length < 3) return;
             questions.push({
-              wordId: w.id,
-              word: w,
+              recId: w.id, isPeri: false, word: w,
               typeLabel: '類語・言い換えマッチ',
-              prompt: targetRel.word + '（' + targetRel.meaning + '）',
+              prompt: escHtml(targetRel.word + '（' + targetRel.meaning + '）'),
               subPrompt: 'もっとも関連・言い換えに近い見出し語は？',
-              isSentence: true,
-              answer: w.word,
+              isSentence: true, answer: w.word,
+              displayTerm: w.word, displayMeaning: w.meaning,
               options: shuffleArr([w.word].concat(distractors))
             });
           });
         } else if (mode === 'peripheral') {
-          var subItems = [];
-          pool.forEach(function (w) {
-            (w.related || []).forEach(function (r) {
-              if (r.word && r.meaning) subItems.push({ wordId: w.id, parent: w, term: r.word, meaning: r.meaning });
-            });
-            (w.focus || []).forEach(function (f) {
-              if (f.word && f.meaning) subItems.push({ wordId: w.id, parent: w, term: f.word, meaning: f.meaning });
-            });
-          });
-          var allSubMeanings = [];
-          allWords.forEach(function (w) {
-            (w.related || []).forEach(function (r) { if (r.meaning) allSubMeanings.push(r.meaning); });
-            (w.focus || []).forEach(function (f) { if (f.meaning) allSubMeanings.push(f.meaning); });
-          });
-          subItems.forEach(function (item) {
-            var distractors = shuffleArr(allSubMeanings.filter(function (m) { return m !== item.meaning; })).slice(0, 3);
+          var pPool = getFilteredItems('peripheral', state.quizBook, state.quizUnit, state.quizTarget);
+          var allPeriMeanings = state.periWords.map(function (p) { return p.meaning; });
+          pPool.forEach(function (p) {
+            var distractors = shuffleArr(allPeriMeanings.filter(function (m) { return m !== p.meaning; })).slice(0, 3);
             if (distractors.length < 3) return;
             questions.push({
-              wordId: item.wordId,
-              word: item.parent,
-              typeLabel: '周辺難語チャレンジ（#' + item.parent.num + ' ' + item.parent.word + '）',
-              prompt: item.term,
-              subPrompt: '「併せて覚えたい／ここにも注目！」からの出題',
-              isSentence: false,
-              answer: item.meaning,
-              options: shuffleArr([item.meaning].concat(distractors))
+              recId: p.id, isPeri: true, word: p.parentWord, periObj: p,
+              typeLabel: '周辺難語チャレンジ（' + p.unit + ' #' + p.num + '）',
+              prompt: p.word,
+              subPrompt: p.kindLabel + '（収録元：' + p.parentWord.word + '）',
+              isSentence: false, answer: p.meaning,
+              displayTerm: p.word, displayMeaning: p.meaning,
+              options: shuffleArr([p.meaning].concat(distractors))
             });
           });
         }
 
         questions = shuffleArr(questions);
-        if (!customList && state.quizCount < 9999) {
+        if (state.quizCount < 9999) {
           questions = questions.slice(0, state.quizCount);
         }
         return questions;
       }
 
-      function startQuiz(customWordList) {
-        state.quizBook = document.getElementById('quizBookSelect').value;
-        state.quizUnit = document.getElementById('quizUnitSelect').value;
-        state.quizTarget = document.getElementById('quizTargetSelect').value;
-        state.quizCount = parseInt(document.getElementById('quizCountSelect').value, 10) || 10;
-
-        var qs = generateQuizQuestions(customWordList);
-        if (!qs.length) {
+      function startQuizWithQuestions(qs) {
+        if (!qs || !qs.length) {
           showToast('この条件で出題できる問題がありません');
           return;
         }
@@ -2396,6 +2725,14 @@
         renderQuizQuestion();
       }
 
+      function startQuiz() {
+        state.quizBook = document.getElementById('quizBookSelect').value;
+        state.quizUnit = document.getElementById('quizUnitSelect').value;
+        state.quizTarget = document.getElementById('quizTargetSelect').value;
+        state.quizCount = parseInt(document.getElementById('quizCountSelect').value, 10) || 10;
+        startQuizWithQuestions(generateQuizQuestions());
+      }
+
       function renderQuizQuestion() {
         var view = document.getElementById('quizPlayView');
         if (state.quizIndex >= state.quizQuestions.length) {
@@ -2403,7 +2740,7 @@
           return;
         }
         var q = state.quizQuestions[state.quizIndex];
-        var rec = getRec(q.wordId);
+        var rec = getRec(q.recId, q.isPeri);
 
         var optsHtml = '';
         q.options.forEach(function (opt, idx) {
@@ -2434,7 +2771,7 @@
         });
 
         document.getElementById('btnQuizSave').addEventListener('click', function () {
-          var isSaved = toggleWordSaved(q.wordId);
+          var isSaved = toggleWordSaved(q.recId, q.isPeri);
           this.classList.toggle('btn-save', isSaved);
           this.textContent = isSaved ? '🔖 保存済み' : '☆ 保存';
           showToast(isSaved ? '🔖 保存しました' : '保存を解除しました');
@@ -2456,21 +2793,25 @@
             }
 
             if (!isCorrect) {
-              setWordStatus(q.wordId, 'weak', false);
+              setWordStatus(q.recId, 'weak', false, q.isPeri);
             } else {
-              var cur = getRec(q.wordId);
-              setWordStatus(q.wordId, cur.status === 'unseen' ? 'mastered' : cur.status, true);
+              var cur = getRec(q.recId, q.isPeri);
+              setWordStatus(q.recId, cur.status === 'unseen' ? 'mastered' : cur.status, true, q.isPeri);
             }
 
             state.quizResults.push({ q: q, isCorrect: isCorrect });
             var fb = document.getElementById('quizFeedbackArea');
+            var parentLine = q.isPeri && q.word
+              ? '<div class="panel-sub" style="margin-bottom:4px;">収録元（' + escHtml(q.word.unit) + ' #' + escHtml(q.word.num) + '）：' + escHtml(q.word.word) + ' ＝ ' + escHtml(q.word.meaning) + '</div>'
+              : '';
             fb.innerHTML =
               '<div class="section-box" style="margin-top:8px;">' +
                 '<div style="font-size:14px;font-weight:900;margin-bottom:6px;color:' + (isCorrect ? 'var(--ok-text)' : 'var(--weak-text)') + ';">' +
                   (isCorrect ? '⭕ 正解！' : '✕ 不正解（自動で「覚えてない」に登録）') +
                 '</div>' +
-                '<div style="font-size:13px;font-weight:800;margin-bottom:4px;">' + escHtml(q.word.word) + '：' + escHtml(q.word.meaning) + '</div>' +
-                (q.word.exampleEn ? '<div class="ex-ja">' + escHtml(q.word.exampleEn) + '<br>' + escHtml(q.word.exampleJa || '') + '</div>' : '') +
+                '<div style="font-size:13.5px;font-weight:800;margin-bottom:4px;">' + escHtml(q.displayTerm) + '：' + escHtml(q.displayMeaning) + '</div>' +
+                parentLine +
+                (q.word && q.word.exampleEn ? '<div class="ex-ja">' + escHtml(q.word.exampleEn) + '<br>' + escHtml(q.word.exampleJa || '') + '</div>' : '') +
               '</div>' +
               '<button class="btn btn-primary btn-block" id="btnNextQuizQ" type="button">' +
                 (state.quizIndex + 1 < state.quizQuestions.length ? '次の問題へ →' : '結果を見る') +
@@ -2495,7 +2836,7 @@
         if (wrongList.length) {
           missedHtml = '<div class="section-box" style="text-align:left;margin-top:12px;"><div class="section-lbl"><span>間違えた単語（復習推奨）</span></div><ul class="mini-list">';
           wrongList.forEach(function (r) {
-            missedHtml += '<li><span class="mini-word">' + escHtml(r.q.word.word) + '</span> <span class="mini-meaning">' + escHtml(r.q.word.meaning) + '</span></li>';
+            missedHtml += '<li><span class="mini-word">' + escHtml(r.q.displayTerm) + '</span> <span class="mini-meaning">' + escHtml(r.q.displayMeaning) + '</span></li>';
           });
           missedHtml += '</ul></div>';
         }
@@ -2514,12 +2855,10 @@
         var retryBtn = document.getElementById('btnRetryMissed');
         if (retryBtn) {
           retryBtn.addEventListener('click', function () {
-            var uniqueWords = [];
-            var seen = {};
-            wrongList.forEach(function (r) {
-              if (!seen[r.q.word.id]) { seen[r.q.word.id] = true; uniqueWords.push(r.q.word); }
-            });
-            startQuiz(uniqueWords);
+            var retryQs = shuffleArr(wrongList.map(function (r) {
+              return Object.assign({}, r.q, { options: shuffleArr(r.q.options) });
+            }));
+            startQuizWithQuestions(retryQs);
           });
         }
         document.getElementById('btnBackQuizSetup').addEventListener('click', function () {
@@ -2528,14 +2867,27 @@
         });
       }
 
-      /* ========= LIST & RED SHEET ========= */
+      /* ========= LIST & RED SHEET (BOTH 見出し語 & 周辺難語) ========= */
       function renderList() {
+        syncScopeButtons('listScopeSwitch', state.listScope);
+        var isPeri = state.listScope === 'peripheral';
+
         var bSel = document.getElementById('listBookSelect');
         var uSel = document.getElementById('listUnitSelect');
         populateBookSelect(bSel, state.listBook);
         state.listBook = bSel.value;
-        populateUnitSelect(uSel, state.listBook, state.listUnit);
+        populateUnitSelect(uSel, state.listScope, state.listBook, state.listUnit);
         state.listUnit = uSel.value;
+
+        var lChips = document.querySelectorAll('#listStatusChips .chip');
+        for (var c = 0; c < lChips.length; c++) {
+          var st = lChips[c].getAttribute('data-st');
+          lChips[c].classList.remove('active', 'active-peri', 'active-save');
+          if (st === state.listStatus) {
+            if (st === 'saved') lChips[c].classList.add('active-save');
+            else lChips[c].classList.add(isPeri ? 'active-peri' : 'active');
+          }
+        }
 
         var rsBtn = document.getElementById('redSheetToggleBtn');
         rsBtn.textContent = state.redSheet ? '🟥 赤シート ON' : '🟥 赤シート OFF';
@@ -2545,11 +2897,15 @@
         container.classList.toggle('red-sheet-on', state.redSheet);
 
         var q = state.listQuery.trim().toLowerCase();
-        var items = getFilteredWords(state.listBook, state.listUnit, state.listStatus).filter(function (w) {
+        var items = getFilteredItems(state.listScope, state.listBook, state.listUnit, state.listStatus).filter(function (w) {
           if (!q) return true;
           if ((w.word || '').toLowerCase().indexOf(q) !== -1) return true;
           if ((w.num || '').toLowerCase().indexOf(q) !== -1) return true;
           if ((w.meaning || '').toLowerCase().indexOf(q) !== -1) return true;
+          if (isPeri) {
+            if (w.parentWord && (w.parentWord.word + ' ' + w.parentWord.meaning).toLowerCase().indexOf(q) !== -1) return true;
+            return false;
+          }
           if ((w.memo || '').toLowerCase().indexOf(q) !== -1) return true;
           if ((w.usage || '').toLowerCase().indexOf(q) !== -1) return true;
           if ((w.related || []).some(function (r) { return (r.word + ' ' + r.meaning).toLowerCase().indexOf(q) !== -1; })) return true;
@@ -2557,7 +2913,7 @@
           return false;
         });
 
-        document.getElementById('listCountLabel').textContent = items.length + ' 語表示中';
+        document.getElementById('listCountLabel').textContent = (isPeri ? '周辺難語 ' : '見出し語 ') + items.length + ' 語表示中';
         if (!items.length) {
           container.innerHTML = '<div class="panel empty-state">条件に一致する単語がありません。</div>';
           return;
@@ -2565,13 +2921,17 @@
 
         var html = '';
         items.forEach(function (w) {
-          var rec = getRec(w.id);
+          var rec = getRec(w.id, isPeri);
           var stClass = rec.status === 'mastered' ? 'st-ok' : (rec.status === 'weak' ? 'st-weak' : '');
           var stChar = rec.status === 'mastered' ? '◯' : (rec.status === 'weak' ? '✕' : '・');
-          html += '<div class="list-item" data-id="' + escHtml(w.id) + '">' +
+          var subMeta = isPeri
+            ? '<span class="list-num">' + escHtml(w.unit) + ' #' + escHtml(w.num) + ' ' + escHtml(w.kindLabel) + '</span>'
+            : '<span class="list-num">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>';
+
+          html += '<div class="list-item" data-id="' + escHtml(w.id) + '" data-peri="' + (isPeri ? '1' : '0') + '">' +
             '<div class="list-main">' +
               '<div class="list-head">' +
-                '<span class="list-num">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>' +
+                subMeta +
                 '<span class="list-word">' + escHtml(w.word) + '</span>' +
                 (w.pos ? '<span class="mini-pos">' + escHtml(w.pos) + '</span>' : '') +
               '</div>' +
@@ -2586,25 +2946,30 @@
         container.innerHTML = html;
       }
 
-      /* ========= DETAIL MODAL ========= */
-      function openDetailModal(wordId) {
-        var w = state.wordMap[wordId];
+      /* ========= DETAIL MODAL (Headword & Peripheral) ========= */
+      function openDetailModal(id, isPeri) {
+        var w = isPeri ? state.periMap[id] : state.wordMap[id];
         if (!w) return;
-        var rec = getRec(w.id);
+        var rec = getRec(w.id, isPeri);
         var modal = document.getElementById('detailModal');
         var sheet = document.getElementById('detailModalSheet');
+
+        var badgeHtml = isPeri
+          ? '<span class="badge ' + (w.kind === 'focus' ? 'badge-focus' : 'badge-peri') + '">' + escHtml(w.kindLabel) + '</span>' +
+            '<span class="badge">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>'
+          : '<span class="badge badge-book">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>';
 
         sheet.innerHTML =
           '<div class="card-meta-bar">' +
             '<div class="badge-group">' +
-              '<span class="badge badge-book">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>' +
+              badgeHtml +
               (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
             '</div>' +
             '<button class="btn btn-sm" id="btnCloseModal" type="button">✕ 閉じる</button>' +
           '</div>' +
           '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
-            '<div style="font-size:26px;font-weight:900;">' + escHtml(w.word) + '</div>' +
-            '<div style="display:flex;gap:6px;">' +
+            '<div style="font-size:25px;font-weight:900;word-break:break-word;">' + escHtml(w.word) + '</div>' +
+            '<div style="display:flex;gap:6px;flex-shrink:0;">' +
               '<button class="btn btn-sm" id="modalSpeak1" type="button">🔊</button>' +
               '<button class="btn btn-sm" id="modalSpeakSlow" type="button">🐢</button>' +
             '</div>' +
@@ -2616,7 +2981,7 @@
             '<button class="btn btn-sm ' + (rec.status === 'mastered' ? 'btn-ok' : '') + '" id="modalSetOk" type="button">◯ 覚えてる</button>' +
             '<button class="btn btn-sm ' + (rec.saved ? 'btn-save' : '') + '" id="modalToggleSave" type="button">' + (rec.saved ? '🔖 保存済' : '☆ 保存') + '</button>' +
           '</div>' +
-          renderWordDetailBlocks(w, false);
+          (isPeri ? renderPeriDetailBlocks(w) : renderWordDetailBlocks(w));
 
         modal.classList.add('open');
 
@@ -2628,18 +2993,18 @@
           exBtns[i].addEventListener('click', function () { speak(this.getAttribute('data-text'), 0.95); });
         }
         document.getElementById('modalSetWeak').addEventListener('click', function () {
-          setWordStatus(w.id, 'weak');
-          openDetailModal(w.id);
+          setWordStatus(w.id, 'weak', null, isPeri);
+          openDetailModal(w.id, isPeri);
           if (state.activeTab === 'list') renderList();
         });
         document.getElementById('modalSetOk').addEventListener('click', function () {
-          setWordStatus(w.id, 'mastered');
-          openDetailModal(w.id);
+          setWordStatus(w.id, 'mastered', null, isPeri);
+          openDetailModal(w.id, isPeri);
           if (state.activeTab === 'list') renderList();
         });
         document.getElementById('modalToggleSave').addEventListener('click', function () {
-          toggleWordSaved(w.id);
-          openDetailModal(w.id);
+          toggleWordSaved(w.id, isPeri);
+          openDetailModal(w.id, isPeri);
           if (state.activeTab === 'list') renderList();
         });
       }
@@ -2651,7 +3016,7 @@
       /* ========= MANAGE TAB ========= */
       function renderManage() {
         applyTheme(getThemePref(), false);
-        document.getElementById('manageTotalWords').textContent = '全 ' + state.words.length + ' 語';
+        document.getElementById('manageTotalWords').textContent = '見出し ' + state.words.length + '語 ／ 周辺 ' + state.periWords.length + '語';
         var el = document.getElementById('loadedFilesList');
         if (!state.loadedFiles.length) {
           el.innerHTML = '<div class="panel-sub">読み込み済みファイルなし</div>';
@@ -2662,15 +3027,18 @@
         }).join('');
       }
 
+      function updateHeaderBadge() {
+        document.getElementById('headerCount').textContent = state.words.length + '＋周辺' + state.periWords.length;
+      }
+
       /* ========= Event Wiring ========= */
       function wireEvents() {
-        // Header 1-tap theme toggle
+        // Header theme toggle
         document.getElementById('headerThemeBtn').addEventListener('click', function () {
           var currentResolved = document.documentElement.getAttribute('data-theme');
           applyTheme(currentResolved === 'dark' ? 'light' : 'dark', true);
         });
 
-        // Manage 3-way theme segmented control
         var segBtns = document.querySelectorAll('#themeSegControl .seg-btn');
         for (var i = 0; i < segBtns.length; i++) {
           segBtns[i].addEventListener('click', function () {
@@ -2678,7 +3046,6 @@
           });
         }
 
-        // System color scheme listener
         if (window.matchMedia) {
           var mq = window.matchMedia('(prefers-color-scheme: dark)');
           var onSystemChange = function () {
@@ -2695,29 +3062,69 @@
           });
         }
 
-        // Home
+        // Home shared book select
         document.getElementById('homeBookSelect').addEventListener('change', function () {
           state.homeBook = this.value;
           renderHome();
         });
+
+        // Home: 見出し語 quick buttons & unit toggle
         document.getElementById('quickSwipeTodo').addEventListener('click', function () {
-          state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'todo';
+          state.cardScope = 'headword'; state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'todo';
           buildCardDeck(false); switchTab('cards');
         });
         document.getElementById('quickSwipeWeak').addEventListener('click', function () {
-          state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'weak';
+          state.cardScope = 'headword'; state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'weak';
           buildCardDeck(true); switchTab('cards');
         });
         document.getElementById('quickSwipeSaved').addEventListener('click', function () {
-          state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'saved';
+          state.cardScope = 'headword'; state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'saved';
           buildCardDeck(false); switchTab('cards');
         });
         document.getElementById('quickQuizStart').addEventListener('click', function () {
           state.quizBook = state.homeBook; state.quizUnit = 'ALL'; state.quizMode = 'meaning';
+          document.getElementById('quizPlayView').style.display = 'none';
+          document.getElementById('quizSetupView').style.display = 'block';
           switchTab('quiz');
         });
+        document.getElementById('toggleHeadUnitsBtn').addEventListener('click', function () {
+          state.showHeadUnits = !state.showHeadUnits;
+          renderHome();
+        });
 
-        // Cards filters & dock
+        // Home: 周辺難語 quick buttons & unit toggle
+        document.getElementById('quickPeriSwipeTodo').addEventListener('click', function () {
+          state.cardScope = 'peripheral'; state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'todo';
+          buildCardDeck(false); switchTab('cards');
+        });
+        document.getElementById('quickPeriSwipeWeak').addEventListener('click', function () {
+          state.cardScope = 'peripheral'; state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'weak';
+          buildCardDeck(true); switchTab('cards');
+        });
+        document.getElementById('quickPeriSwipeSaved').addEventListener('click', function () {
+          state.cardScope = 'peripheral'; state.cardBook = state.homeBook; state.cardUnit = 'ALL'; state.cardTarget = 'saved';
+          buildCardDeck(false); switchTab('cards');
+        });
+        document.getElementById('quickPeriQuizStart').addEventListener('click', function () {
+          state.quizBook = state.homeBook; state.quizUnit = 'ALL'; state.quizMode = 'peripheral';
+          document.getElementById('quizPlayView').style.display = 'none';
+          document.getElementById('quizSetupView').style.display = 'block';
+          switchTab('quiz');
+        });
+        document.getElementById('togglePeriUnitsBtn').addEventListener('click', function () {
+          state.showPeriUnits = !state.showPeriUnits;
+          renderHome();
+        });
+
+        // Cards scope switch & filters & dock
+        var cardScopeBtns = document.querySelectorAll('#cardScopeSwitch .scope-btn');
+        for (var cs = 0; cs < cardScopeBtns.length; cs++) {
+          cardScopeBtns[cs].addEventListener('click', function () {
+            state.cardScope = this.getAttribute('data-scope');
+            state.cardUnit = 'ALL';
+            buildCardDeck(false);
+          });
+        }
         document.getElementById('cardBookSelect').addEventListener('change', function () {
           state.cardBook = this.value; state.cardUnit = 'ALL'; buildCardDeck(false);
         });
@@ -2746,8 +3153,9 @@
         document.getElementById('btnSwipeUndo').addEventListener('click', undoCard);
         document.getElementById('btnSwipeSave').addEventListener('click', function () {
           if (state.cardIndex >= state.cardDeck.length) return;
+          var isPeri = state.cardScope === 'peripheral';
           var w = state.cardDeck[state.cardIndex];
-          var isSaved = toggleWordSaved(w.id);
+          var isSaved = toggleWordSaved(w.id, isPeri);
           showToast(isSaved ? '🔖 保存リストに追加しました' : '保存を解除しました');
           renderCardStage();
         });
@@ -2757,20 +3165,27 @@
         for (var m = 0; m < modeCards.length; m++) {
           modeCards[m].addEventListener('click', function () {
             state.quizMode = this.getAttribute('data-mode');
-            for (var x = 0; x < modeCards.length; x++) {
-              modeCards[x].classList.toggle('active', modeCards[x] === this);
-            }
+            renderQuizSetupFilters();
           });
         }
         document.getElementById('quizBookSelect').addEventListener('change', function () {
           state.quizBook = this.value; state.quizUnit = 'ALL';
-          populateUnitSelect(document.getElementById('quizUnitSelect'), state.quizBook, 'ALL');
+          var scope = state.quizMode === 'peripheral' ? 'peripheral' : 'headword';
+          populateUnitSelect(document.getElementById('quizUnitSelect'), scope, state.quizBook, 'ALL');
         });
         document.getElementById('btnStartQuiz').addEventListener('click', function () {
-          startQuiz(null);
+          startQuiz();
         });
 
-        // List & Red Sheet
+        // List scope switch & filters & Red Sheet
+        var listScopeBtns = document.querySelectorAll('#listScopeSwitch .scope-btn');
+        for (var ls = 0; ls < listScopeBtns.length; ls++) {
+          listScopeBtns[ls].addEventListener('click', function () {
+            state.listScope = this.getAttribute('data-scope');
+            state.listUnit = 'ALL';
+            renderList();
+          });
+        }
         document.getElementById('listSearchInput').addEventListener('input', function () {
           state.listQuery = this.value; renderList();
         });
@@ -2784,12 +3199,6 @@
         for (var l = 0; l < lChips.length; l++) {
           lChips[l].addEventListener('click', function () {
             state.listStatus = this.getAttribute('data-st');
-            for (var x = 0; x < lChips.length; x++) {
-              lChips[x].classList.remove('active', 'active-save');
-              if (lChips[x] === this) {
-                lChips[x].classList.add(state.listStatus === 'saved' ? 'active-save' : 'active');
-              }
-            }
             renderList();
           });
         }
@@ -2801,16 +3210,17 @@
           var row = e.target.closest('.list-item');
           if (!row) return;
           var wid = row.getAttribute('data-id');
+          var isPeri = row.getAttribute('data-peri') === '1';
           if (e.target.closest('.js-list-save')) {
-            var isSaved = toggleWordSaved(wid);
+            var isSaved = toggleWordSaved(wid, isPeri);
             showToast(isSaved ? '🔖 保存しました' : '保存を解除しました');
             renderList();
             return;
           }
           if (e.target.closest('.js-list-st')) {
-            var rec = getRec(wid);
+            var rec = getRec(wid, isPeri);
             var next = rec.status === 'mastered' ? 'weak' : 'mastered';
-            setWordStatus(wid, next);
+            setWordStatus(wid, next, null, isPeri);
             renderList();
             return;
           }
@@ -2818,7 +3228,7 @@
             e.target.closest('.js-red-target').classList.toggle('peeked');
             return;
           }
-          openDetailModal(wid);
+          openDetailModal(wid, isPeri);
         });
 
         // Modal close on backdrop tap
@@ -2829,9 +3239,10 @@
         // Manage: Backup & Restore
         document.getElementById('btnCopyBackup').addEventListener('click', function () {
           var payload = JSON.stringify({
-            version: '3.1',
+            version: '3.2',
             exportedAt: new Date().toISOString(),
-            progress: state.progress
+            progress: state.progress,
+            periProgress: state.periProgress
           });
           document.getElementById('backupTextarea').value = payload;
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2847,9 +3258,10 @@
 
         document.getElementById('btnDownloadBackup').addEventListener('click', function () {
           var payload = JSON.stringify({
-            version: '3.1',
+            version: '3.2',
             exportedAt: new Date().toISOString(),
-            progress: state.progress
+            progress: state.progress,
+            periProgress: state.periProgress
           }, null, 2);
           var blob = new Blob([payload], { type: 'application/json' });
           var url = URL.createObjectURL(blob);
@@ -2868,18 +3280,29 @@
           if (!txt) { showToast('JSONを貼り付けてください'); return; }
           try {
             var parsed = JSON.parse(txt);
-            var map = parsed.progress || parsed;
-            if (!map || typeof map !== 'object') throw new Error('invalid');
-            var count = 0;
-            Object.keys(map).forEach(function (wid) {
-              if (/^(pinnacle|idiomatic|extra)-/.test(wid) || state.wordMap[wid]) {
-                state.progress[wid] = normalizeEntry(map[wid]);
-                count++;
-              }
-            });
-            saveProgress();
+            var hMap = parsed.progress || (!parsed.periProgress ? parsed : null);
+            var pMap = parsed.periProgress || null;
+            var hCount = 0, pCount = 0;
+            if (hMap && typeof hMap === 'object') {
+              Object.keys(hMap).forEach(function (wid) {
+                if (/^(pinnacle|idiomatic|extra)-/.test(wid) || state.wordMap[wid]) {
+                  state.progress[wid] = normalizeEntry(hMap[wid]);
+                  hCount++;
+                }
+              });
+              saveProgress();
+            }
+            if (pMap && typeof pMap === 'object') {
+              Object.keys(pMap).forEach(function (pid) {
+                if (/^peri-/.test(pid) || state.periMap[pid]) {
+                  state.periProgress[pid] = normalizeEntry(pMap[pid]);
+                  pCount++;
+                }
+              });
+              savePeriProgress();
+            }
             renderHome();
-            showToast('♻ ' + count + '語分の履歴を復元しました');
+            showToast('♻ 見出し' + hCount + '語・周辺' + pCount + '語を復元');
           } catch (e) {
             showToast('JSONの形式が正しくありません');
           }
@@ -2898,7 +3321,7 @@
             localStorage.setItem(CUSTOM_PACKS_KEY, JSON.stringify(custom));
             rawPacks.push(pack);
             compilePacks(rawPacks);
-            document.getElementById('headerCount').textContent = state.words.length + '語';
+            updateHeaderBadge();
             document.getElementById('quickImportTextarea').value = '';
             renderManage();
             showToast('＋ ' + pack.words.length + '語を追加しました');
@@ -2907,8 +3330,8 @@
           }
         });
 
-        document.getElementById('btnResetProgress').addEventListener('click', function () {
-          if (!confirm('学習履歴（覚えてる／覚えてない）と保存リストをすべてリセットしますか？')) return;
+        document.getElementById('btnResetHeadProgress').addEventListener('click', function () {
+          if (!confirm('見出し語の学習履歴と保存リストを初期化しますか？（周辺難語は残ります）')) return;
           state.progress = {};
           state.words.forEach(function (w) {
             if (w.initialWeak) {
@@ -2917,7 +3340,15 @@
           });
           saveProgress();
           renderHome();
-          showToast('学習履歴をリセットしました');
+          showToast('見出し語の履歴をリセットしました');
+        });
+
+        document.getElementById('btnResetPeriProgress').addEventListener('click', function () {
+          if (!confirm('周辺難語の学習履歴と保存リストを初期化しますか？（見出し語は残ります）')) return;
+          state.periProgress = {};
+          savePeriProgress();
+          renderHome();
+          showToast('周辺難語の履歴をリセットしました');
         });
       }
 
@@ -2938,7 +3369,6 @@
             } catch (e) {}
           }
 
-          // Merge any locally imported custom packs
           try {
             var custom = JSON.parse(localStorage.getItem(CUSTOM_PACKS_KEY) || '[]');
             if (Array.isArray(custom) && custom.length) {
@@ -2948,7 +3378,7 @@
 
           rawPacks = loadedPacks;
           compilePacks(rawPacks);
-          document.getElementById('headerCount').textContent = state.words.length + '語';
+          updateHeaderBadge();
           renderHome();
           buildCardDeck(false);
         });
