@@ -628,6 +628,168 @@
       line-height: 1.4;
     }
 
+    /* Daily Study Banner (C-8) */
+    .daily-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .daily-left {
+      min-width: 0;
+    }
+
+    .daily-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .daily-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .daily-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .daily-total {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--accent-text);
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .daily-total span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-left: 2px;
+    }
+
+    /* Card Topbar Tools (B-5, B-7) */
+    .card-topbar {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .card-tools {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn-rev-on {
+      background: var(--save-soft);
+      border-color: var(--save);
+      color: var(--save-text);
+    }
+
+    .btn-weak-sort-on {
+      background: var(--weak-soft);
+      border-color: var(--weak);
+      color: var(--weak-text);
+    }
+
+    .card-meaning-front {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+
+    .reverse-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--save-text);
+      background: var(--save-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    /* User Memo Editor (B-6) */
+    .user-memo-box {
+      background: var(--memo-bg);
+      border: 1px solid var(--memo-border);
+      color: var(--memo-text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .user-memo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .user-memo-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .memo-add-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .memo-input {
+      width: 100%;
+      min-height: 68px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--memo-border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+      resize: vertical;
+      margin-bottom: 7px;
+      outline: none;
+    }
+
+    .memo-editor-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
     /* Filter Chips & Selects */
     .filter-row {
       display: flex;
@@ -1450,9 +1612,186 @@
       font-size: 14px;
       line-height: 1.6;
     }
+
+    /* ========= Splash Screen (Launch Animation) ========= */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      background-image: radial-gradient(circle at 50% 44%, rgba(59, 130, 246, 0.16) 0%, rgba(124, 58, 237, 0.06) 36%, rgba(0, 0, 0, 0) 68%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--safe-top) 24px var(--safe-bottom);
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html:not([data-theme="dark"]) .splash-screen {
+      background: #ffffff;
+      background-image: radial-gradient(circle at 50% 44%, rgba(37, 99, 235, 0.11) 0%, rgba(124, 58, 237, 0.05) 38%, rgba(255, 255, 255, 0) 70%);
+    }
+
+    .splash-screen.is-leaving {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .splash-screen.is-gone {
+      display: none;
+    }
+
+    .splash-emblem {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      animation: splashPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.92s both;
+    }
+
+    .splash-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.42));
+    }
+
+    html:not([data-theme="dark"]) .splash-ring-svg {
+      filter: drop-shadow(0 4px 14px rgba(37, 99, 235, 0.24));
+    }
+
+    .splash-ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.09);
+      stroke-width: 5.5;
+    }
+
+    html:not([data-theme="dark"]) .splash-ring-track {
+      stroke: rgba(15, 23, 42, 0.09);
+    }
+
+    .splash-ring-progress {
+      fill: none;
+      stroke: url(#splashRingGrad);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 314.16;
+      stroke-dashoffset: 314.16;
+      animation: splashDrawCircle 0.92s cubic-bezier(0.25, 0.9, 0.32, 1) 0.06s forwards;
+    }
+
+    .splash-letter {
+      position: relative;
+      z-index: 2;
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(155deg, #ffffff 15%, #93c5fd 65%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: scale(0.84);
+      animation: splashLetterIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+    }
+
+    html:not([data-theme="dark"]) .splash-letter {
+      background: linear-gradient(155deg, #0f172a 10%, #2563eb 65%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .splash-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      color: var(--text);
+      opacity: 0;
+      transform: translateY(6px);
+      animation: splashFadeUp 0.45s ease 0.28s forwards;
+    }
+
+    .splash-sub {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      opacity: 0;
+      animation: splashFadeUp 0.45s ease 0.42s forwards;
+    }
+
+    @keyframes splashDrawCircle {
+      0% {
+        stroke-dashoffset: 314.16;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes splashLetterIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.84);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes splashPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.055); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes splashFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splashScreen" role="status" aria-label="起動画面">
+    <div class="splash-emblem">
+      <svg class="splash-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="splashRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="52%" stop-color="#3b82f6" />
+            <stop offset="100%" stop-color="#a855f7" />
+          </linearGradient>
+        </defs>
+        <circle class="splash-ring-track" cx="60" cy="60" r="50" />
+        <circle class="splash-ring-progress" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" />
+      </svg>
+      <div class="splash-letter">P</div>
+    </div>
+    <div class="splash-title">PINNACLE</div>
+    <div class="splash-sub" id="splashSub">TanGO</div>
+  </div>
   <!-- Header -->
   <header class="app-header">
     <div class="brand">
@@ -1468,6 +1807,14 @@
   <main class="app-main">
     <!-- HOME TAB -->
     <section id="tab-home" class="tab-view active">
+      <div class="daily-banner" id="dailyBanner">
+        <div class="daily-left">
+          <div class="daily-title">🔥 今日の学習 <span class="daily-date" id="dailyDateLabel"></span></div>
+          <div class="daily-sub" id="dailyBreakdown">スワイプ 0 ＋ テスト 0</div>
+        </div>
+        <div class="daily-total" id="dailyTotalCount">0<span>語</span></div>
+      </div>
+
       <div class="filter-row" style="margin-bottom:10px;">
         <select id="homeBookSelect" class="select-pill"></select>
       </div>
@@ -1519,7 +1866,7 @@
         <div class="section-divider"></div>
         <div class="sub-heading">
           <span>DAY・単元別進捗（見出し語）</span>
-          <button class="btn btn-sm" type="button" id="toggleHeadUnitsBtn">折りたたむ ▴</button>
+          <button class="btn btn-sm" type="button" id="toggleHeadUnitsBtn">DAY別を開く ▾</button>
         </div>
         <div class="unit-grid" id="homeUnitGrid"></div>
       </div>
@@ -1568,7 +1915,7 @@
         <div class="section-divider"></div>
         <div class="sub-heading">
           <span>DAY・単元別進捗（周辺難語）</span>
-          <button class="btn btn-sm" type="button" id="togglePeriUnitsBtn">折りたたむ ▴</button>
+          <button class="btn btn-sm" type="button" id="togglePeriUnitsBtn">DAY別を開く ▾</button>
         </div>
         <div class="unit-grid" id="homePeriUnitGrid"></div>
       </div>
@@ -1640,9 +1987,10 @@
           </div>
 
           <div class="range-group-lbl">4. 出題順</div>
-          <div class="range-seg-2" id="rangeOrderSeg">
+          <div class="range-seg-3" id="rangeOrderSeg">
             <button class="rseg-btn active" data-rorder="random" type="button">🔀 ランダム</button>
             <button class="rseg-btn" data-rorder="order" type="button">🔢 番号順</button>
+            <button class="rseg-btn" data-rorder="weakest" type="button">🔥 苦手順</button>
           </div>
 
           <div class="range-hint-box" id="rangePoolHint">該当候補を集計中…</div>
@@ -1659,9 +2007,11 @@
       </div>
       <div class="card-topbar">
         <span id="cardProgressText">0 / 0</span>
-        <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm" id="cardShuffleBtn" type="button">🔀 シャッフル</button>
-          <button class="btn btn-sm" id="cardRestartBtn" type="button">↻ 最初から</button>
+        <div class="card-tools">
+          <button class="btn btn-sm" id="cardReverseBtn" type="button" title="英→日 / 日→英 切替">英→日</button>
+          <button class="btn btn-sm" id="cardWeakSortBtn" type="button" title="ミスが多い順">🔥 苦手順</button>
+          <button class="btn btn-sm" id="cardShuffleBtn" type="button" title="シャッフル">🔀</button>
+          <button class="btn btn-sm" id="cardRestartBtn" type="button" title="最初から">↻</button>
         </div>
       </div>
 
@@ -1787,7 +2137,7 @@
 
       <div class="panel">
         <div class="panel-title"><span>学習履歴＆保存リストのバックアップ</span></div>
-        <div class="panel-sub" style="margin-bottom:10px;">見出し語・周辺難語それぞれの「覚えてる／覚えてない」「🔖保存済み」をJSONで保存・復元できます。</div>
+        <div class="panel-sub" style="margin-bottom:10px;">見出し語・周辺難語の進捗、🔖保存済み、📝マイメモ、今日の学習数をJSONで保存・復元できます。</div>
         <div class="filter-row">
           <button class="btn btn-primary" id="btnCopyBackup" type="button" style="flex:1;">📋 バックアップをコピー</button>
           <button class="btn" id="btnDownloadBackup" type="button" style="flex:1;">⬇ JSON保存</button>
@@ -1850,6 +2200,10 @@
       var PERI_PROGRESS_KEY = 'tango_peri_progress_v1';
       var PACK_CACHE_KEY = 'tango_packs_cache_v31';
       var CUSTOM_PACKS_KEY = 'tango_custom_packs_v31';
+      var RANGE_PREF_KEY = 'tango_range_pref_v1';
+      var USER_MEMOS_KEY = 'tango_user_memos_v1';
+      var REVERSE_KEY = 'tango_card_reverse_v1';
+      var DAILY_STATS_KEY = 'tango_daily_stats_v1';
 
       var CANDIDATE_FILES = [];
       for (var i = 1; i <= 14; i++) CANDIDATE_FILES.push('pinnacle_day' + i + '.js');
@@ -1873,15 +2227,20 @@
         loadedFiles: [],
         progress: {},        // Headwords: { [wordId]: { status, saved, correctCount, wrongCount, lastStudied } }
         periProgress: {},    // Peripheral words: { [periId]: { status, saved, correctCount, wrongCount, lastStudied } }
+        userMemos: {},       // { [id]: string } for both headwords & peripheral
+        dailyStats: { date: '', swipe: 0, quiz: 0 },
         activeTab: 'home',
         homeBook: 'ALL',
-        showHeadUnits: true,
-        showPeriUnits: true,
+        showHeadUnits: false,
+        showPeriUnits: false,
         // Cards
         cardScope: 'headword', // 'headword' | 'peripheral' | 'range'
         cardBook: 'ALL',
         cardUnit: 'ALL',
         cardTarget: 'todo',
+        cardSortMode: 'order', // 'order' | 'random' | 'weakest'
+        cardReverse: false,    // false: 英→日, true: 日→英
+        cardMemoEditing: false,
         cardDeck: [],
         cardIndex: 0,
         cardFlipped: false,
@@ -1897,8 +2256,10 @@
         rangeStartNum: 1,
         rangeEndNum: 420,
         rangeCount: 30,         // 10 | 30 | 50 | 100 | 1000 | 999999
-        rangeOrder: 'random',   // 'random' | 'order'
+        rangeOrder: 'random',   // 'random' | 'order' | 'weakest'
         rangePanelOpen: true,
+        rangeDirty: false,
+        hasSavedRangePref: false,
         // Quiz
         quizMode: 'meaning',
         quizBook: 'ALL',
@@ -2203,6 +2564,173 @@
         return rec.saved;
       }
 
+      /* ========= Daily Study Counter (C-8) ========= */
+      function getTodayDateStr() {
+        var d = new Date();
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function formatShortDate(dateStr) {
+        var parts = String(dateStr || '').split('-');
+        if (parts.length !== 3) return '';
+        return parseInt(parts[1], 10) + '/' + parseInt(parts[2], 10);
+      }
+
+      function loadDailyStats() {
+        var today = getTodayDateStr();
+        try {
+          var raw = localStorage.getItem(DAILY_STATS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.date === today) {
+              state.dailyStats = {
+                date: today,
+                swipe: Math.max(0, Number(parsed.swipe || 0)),
+                quiz: Math.max(0, Number(parsed.quiz || 0))
+              };
+              return;
+            }
+          }
+        } catch (e) {}
+        state.dailyStats = { date: today, swipe: 0, quiz: 0 };
+        saveDailyStats();
+      }
+
+      function saveDailyStats() {
+        try { localStorage.setItem(DAILY_STATS_KEY, JSON.stringify(state.dailyStats)); } catch (e) {}
+      }
+
+      function ensureTodayStats() {
+        var today = getTodayDateStr();
+        if (!state.dailyStats || state.dailyStats.date !== today) {
+          state.dailyStats = { date: today, swipe: 0, quiz: 0 };
+          saveDailyStats();
+        }
+      }
+
+      function recordDailyActivity(type, delta) {
+        ensureTodayStats();
+        var d = typeof delta === 'number' ? delta : 1;
+        if (type === 'swipe') state.dailyStats.swipe = Math.max(0, state.dailyStats.swipe + d);
+        if (type === 'quiz') state.dailyStats.quiz = Math.max(0, state.dailyStats.quiz + d);
+        saveDailyStats();
+        renderDailyBanner();
+      }
+
+      function renderDailyBanner() {
+        ensureTodayStats();
+        var total = state.dailyStats.swipe + state.dailyStats.quiz;
+        var dateEl = document.getElementById('dailyDateLabel');
+        var subEl = document.getElementById('dailyBreakdown');
+        var totEl = document.getElementById('dailyTotalCount');
+        if (dateEl) dateEl.textContent = '(' + formatShortDate(state.dailyStats.date) + ')';
+        if (subEl) subEl.textContent = 'スワイプ ' + state.dailyStats.swipe + ' ＋ テスト ' + state.dailyStats.quiz;
+        if (totEl) totEl.innerHTML = total + '<span>語</span>';
+      }
+
+      /* ========= User Memos (B-6) ========= */
+      function loadUserMemos() {
+        var loaded = {};
+        try {
+          var raw = localStorage.getItem(USER_MEMOS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              Object.keys(parsed).forEach(function (k) {
+                if (typeof parsed[k] === 'string' && parsed[k].trim()) {
+                  loaded[k] = parsed[k];
+                }
+              });
+            }
+          }
+        } catch (e) {}
+        state.userMemos = loaded;
+      }
+
+      function saveUserMemos() {
+        try { localStorage.setItem(USER_MEMOS_KEY, JSON.stringify(state.userMemos)); } catch (e) {}
+      }
+
+      function getUserMemo(id) {
+        return state.userMemos[id] || '';
+      }
+
+      function setUserMemo(id, text) {
+        var trimmed = String(text || '').trim();
+        if (trimmed) state.userMemos[id] = trimmed;
+        else delete state.userMemos[id];
+        saveUserMemos();
+      }
+
+      /* ========= Range Prefs & Reverse Mode Persistence (A-1, B-7) ========= */
+      function loadRangePrefs() {
+        try {
+          var raw = localStorage.getItem(RANGE_PREF_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              state.hasSavedRangePref = true;
+              if (p.rangeKind === 'both' || p.rangeKind === 'headword' || p.rangeKind === 'peripheral') state.rangeKind = p.rangeKind;
+              if (typeof p.rangeBook === 'string') state.rangeBook = p.rangeBook;
+              if (p.rangeBy === 'day' || p.rangeBy === 'num') state.rangeBy = p.rangeBy;
+              if (typeof p.rangeStartDay === 'string') state.rangeStartDay = p.rangeStartDay;
+              if (typeof p.rangeEndDay === 'string') state.rangeEndDay = p.rangeEndDay;
+              if (p.rangeStartNum != null && p.rangeStartNum !== '') state.rangeStartNum = p.rangeStartNum;
+              if (p.rangeEndNum != null && p.rangeEndNum !== '') state.rangeEndNum = p.rangeEndNum;
+              if (p.rangeCount != null) state.rangeCount = parseInt(p.rangeCount, 10) || 30;
+              if (p.rangeOrder === 'random' || p.rangeOrder === 'order' || p.rangeOrder === 'weakest') state.rangeOrder = p.rangeOrder;
+            }
+          }
+        } catch (e) {}
+
+        try {
+          state.cardReverse = localStorage.getItem(REVERSE_KEY) === '1';
+        } catch (e) {}
+      }
+
+      function saveRangePrefs() {
+        try {
+          localStorage.setItem(RANGE_PREF_KEY, JSON.stringify({
+            rangeKind: state.rangeKind,
+            rangeBook: state.rangeBook,
+            rangeBy: state.rangeBy,
+            rangeStartDay: state.rangeStartDay,
+            rangeEndDay: state.rangeEndDay,
+            rangeStartNum: state.rangeStartNum,
+            rangeEndNum: state.rangeEndNum,
+            rangeCount: state.rangeCount,
+            rangeOrder: state.rangeOrder
+          }));
+        } catch (e) {}
+      }
+
+      function saveReversePref() {
+        try { localStorage.setItem(REVERSE_KEY, state.cardReverse ? '1' : '0'); } catch (e) {}
+      }
+
+      /* ========= Weakness Sorter (B-5) ========= */
+      function sortByWeakness(list) {
+        return list.slice().sort(function (a, b) {
+          var ra = getRec(a.id, !!a.isPeri);
+          var rb = getRec(b.id, !!b.isPeri);
+          if (rb.wrongCount !== ra.wrongCount) return rb.wrongCount - ra.wrongCount;
+          var wa = ra.status === 'weak' ? 1 : 0;
+          var wb = rb.status === 'weak' ? 1 : 0;
+          if (wb !== wa) return wb - wa;
+          if (ra.correctCount !== rb.correctCount) return ra.correctCount - rb.correctCount;
+          var ua = parseUnitOrder(a.unit);
+          var ub = parseUnitOrder(b.unit);
+          if (ua !== ub) return ua - ub;
+          var na = parseInt(a.num, 10) || 0;
+          var nb = parseInt(b.num, 10) || 0;
+          if (na !== nb) return na - nb;
+          return (a.isPeri ? 1 : 0) - (b.isPeri ? 1 : 0);
+        });
+      }
+
       /* ========= Dynamic Script Loader & Data Compilation ========= */
       function loadScript(filename) {
         return new Promise(function (resolve) {
@@ -2486,6 +3014,7 @@
       }
 
       function renderHome() {
+        renderDailyBanner();
         var bookSel = document.getElementById('homeBookSelect');
         populateBookSelect(bookSel, state.homeBook);
         state.homeBook = bookSel.value;
@@ -2579,7 +3108,40 @@
         return list;
       }
 
-      function syncRangeUI() {
+      function updateRangeHintAndSummary() {
+        var units = getUnitsForScope('headword', state.rangeBook);
+        var cands = getRangeCandidates();
+        var headCnt = cands.filter(function (x) { return !x.isPeri; }).length;
+        var periCnt = cands.length - headCnt;
+        var limit = state.rangeCount >= 999999 ? cands.length : Math.min(cands.length, state.rangeCount);
+        var countLabel = state.rangeCount >= 999999 ? '全問' : (state.rangeCount + '問');
+        document.getElementById('rangePoolHint').textContent =
+          '該当候補：' + cands.length + '語（見出し ' + headCnt + ' ＋ 周辺 ' + periCnt + '） → 出題：' + limit + '枚';
+
+        var kindText = state.rangeKind === 'both' ? '見出し＋周辺' : (state.rangeKind === 'headword' ? '見出し語のみ' : '周辺難語のみ');
+        var spanText = '';
+        if (state.rangeBy === 'day') {
+          var sIdx = units.indexOf(state.rangeStartDay);
+          var eIdx = units.indexOf(state.rangeEndDay);
+          if (sIdx === -1) sIdx = 0;
+          if (eIdx === -1) eIdx = Math.max(0, units.length - 1);
+          var d1 = units[Math.min(sIdx, eIdx)] || state.rangeStartDay;
+          var d2 = units[Math.max(sIdx, eIdx)] || state.rangeEndDay;
+          spanText = d1 === d2 ? d1 : (d1 + '〜' + d2);
+        } else {
+          var a = parseInt(state.rangeStartNum, 10);
+          var b = parseInt(state.rangeEndNum, 10);
+          var n1 = isNaN(a) ? 1 : a;
+          var n2 = isNaN(b) ? n1 : b;
+          spanText = '#' + Math.min(n1, n2) + '〜#' + Math.max(n1, n2);
+        }
+        var orderLabel = state.rangeOrder === 'random' ? 'ランダム' : (state.rangeOrder === 'weakest' ? '苦手順' : '番号順');
+        document.getElementById('rangeSummaryText').textContent =
+          kindText + '｜' + spanText + '｜' + countLabel + '（' + orderLabel + '）';
+      }
+
+      function syncRangeUI(opts) {
+        opts = opts || {};
         var rBookSel = document.getElementById('rangeBookSelect');
         populateBookSelect(rBookSel, state.rangeBook);
         state.rangeBook = rBookSel.value;
@@ -2600,18 +3162,17 @@
           endSel.value = state.rangeEndDay;
         }
 
-        // Update num bounds defaults if needed
-        var startNumEl = document.getElementById('rangeStartNum');
-        var endNumEl = document.getElementById('rangeEndNum');
-        startNumEl.value = state.rangeStartNum;
-        endNumEl.value = state.rangeEndNum;
+        if (!opts.skipNumWrite) {
+          var startNumEl = document.getElementById('rangeStartNum');
+          var endNumEl = document.getElementById('rangeEndNum');
+          startNumEl.value = state.rangeStartNum;
+          endNumEl.value = state.rangeEndNum;
+        }
 
-        // Kind seg
         var kBtns = document.querySelectorAll('#rangeKindSeg .rseg-btn');
         for (var i = 0; i < kBtns.length; i++) {
           kBtns[i].classList.toggle('active', kBtns[i].getAttribute('data-rkind') === state.rangeKind);
         }
-        // RangeBy seg
         var bBtns = document.querySelectorAll('#rangeBySeg .rseg-btn');
         for (var j = 0; j < bBtns.length; j++) {
           bBtns[j].classList.toggle('active', bBtns[j].getAttribute('data-rby') === state.rangeBy);
@@ -2619,49 +3180,46 @@
         document.getElementById('rangeDayInputs').style.display = state.rangeBy === 'day' ? 'grid' : 'none';
         document.getElementById('rangeNumInputs').style.display = state.rangeBy === 'num' ? 'grid' : 'none';
 
-        // Count buttons
         var cntBtns = document.querySelectorAll('#rangeCountGrid .count-btn');
         for (var c = 0; c < cntBtns.length; c++) {
           cntBtns[c].classList.toggle('active', parseInt(cntBtns[c].getAttribute('data-rcount'), 10) === state.rangeCount);
         }
 
-        // Order seg
         var oBtns = document.querySelectorAll('#rangeOrderSeg .rseg-btn');
         for (var o = 0; o < oBtns.length; o++) {
           oBtns[o].classList.toggle('active', oBtns[o].getAttribute('data-rorder') === state.rangeOrder);
         }
 
-        // Live candidate count
-        var cands = getRangeCandidates();
-        var headCnt = cands.filter(function (x) { return !x.isPeri; }).length;
-        var periCnt = cands.length - headCnt;
-        var limit = state.rangeCount >= 999999 ? cands.length : Math.min(cands.length, state.rangeCount);
-        var countLabel = state.rangeCount >= 999999 ? '全問' : (state.rangeCount + '問');
-        document.getElementById('rangePoolHint').textContent =
-          '該当候補：' + cands.length + '語（見出し ' + headCnt + ' ＋ 周辺 ' + periCnt + '） → 出題：' + limit + '枚';
-
-        // Summary bar text
-        var kindText = state.rangeKind === 'both' ? '見出し＋周辺' : (state.rangeKind === 'headword' ? '見出し語のみ' : '周辺難語のみ');
-        var spanText = '';
-        if (state.rangeBy === 'day') {
-          var sIdx = units.indexOf(state.rangeStartDay);
-          var eIdx = units.indexOf(state.rangeEndDay);
-          var d1 = units[Math.min(sIdx, eIdx)] || state.rangeStartDay;
-          var d2 = units[Math.max(sIdx, eIdx)] || state.rangeEndDay;
-          spanText = d1 === d2 ? d1 : (d1 + '〜' + d2);
-        } else {
-          var n1 = Math.min(parseInt(state.rangeStartNum, 10) || 1, parseInt(state.rangeEndNum, 10) || 1);
-          var n2 = Math.max(parseInt(state.rangeStartNum, 10) || 1, parseInt(state.rangeEndNum, 10) || 1);
-          spanText = '#' + n1 + '〜#' + n2;
-        }
-        document.getElementById('rangeSummaryText').textContent =
-          kindText + '｜' + spanText + '｜' + countLabel + '（' + (state.rangeOrder === 'random' ? 'ランダム' : '番号順') + '）';
+        updateRangeHintAndSummary();
 
         document.getElementById('rangeConfigPanel').style.display = state.rangePanelOpen ? 'block' : 'none';
         document.getElementById('rangeSummaryBar').style.display = state.rangePanelOpen ? 'none' : 'flex';
       }
 
-      function buildCardDeck(doShuffle, customDeck) {
+      function syncCardToolbarUI() {
+        var revBtn = document.getElementById('cardReverseBtn');
+        if (revBtn) {
+          revBtn.textContent = state.cardReverse ? '🔄 日→英' : '英→日';
+          revBtn.classList.toggle('btn-rev-on', state.cardReverse);
+        }
+        var weakBtn = document.getElementById('cardWeakSortBtn');
+        if (weakBtn) {
+          var isWeakSorted = state.cardScope === 'range'
+            ? state.rangeOrder === 'weakest'
+            : state.cardSortMode === 'weakest';
+          weakBtn.classList.toggle('btn-weak-sort-on', isWeakSorted);
+        }
+      }
+
+      function buildCardDeck(orderArg, customDeck) {
+        // orderArg: boolean (true='random', false='order') OR string ('random'|'order'|'weakest')
+        var resolvedOrder;
+        if (orderArg === 'weakest' || orderArg === 'random' || orderArg === 'order') {
+          resolvedOrder = orderArg;
+        } else {
+          resolvedOrder = orderArg ? 'random' : 'order';
+        }
+
         syncScopeButtons('cardScopeSwitch', state.cardScope);
         var isPeriScope = state.cardScope === 'peripheral';
         var isRangeScope = state.cardScope === 'range';
@@ -2682,15 +3240,24 @@
 
         var deck;
         if (customDeck) {
-          deck = doShuffle ? shuffleArr(customDeck) : customDeck.slice();
+          if (resolvedOrder === 'weakest') deck = sortByWeakness(customDeck);
+          else if (resolvedOrder === 'random') deck = shuffleArr(customDeck);
+          else deck = customDeck.slice();
           if (isRangeScope) syncRangeUI();
         } else if (isRangeScope) {
           syncRangeUI();
           var cands = getRangeCandidates();
-          var shouldShuffle = doShuffle || state.rangeOrder === 'random';
-          var ordered = shouldShuffle ? shuffleArr(cands) : cands;
+          var effOrder = (orderArg === 'random' || orderArg === 'weakest' || orderArg === 'order')
+            ? orderArg
+            : (orderArg === true ? 'random' : state.rangeOrder);
+          var ordered;
+          if (effOrder === 'weakest') ordered = sortByWeakness(cands);
+          else if (effOrder === 'random') ordered = shuffleArr(cands);
+          else ordered = cands;
           deck = state.rangeCount >= 999999 ? ordered : ordered.slice(0, state.rangeCount);
+          state.rangeDirty = false;
         } else {
+          state.cardSortMode = resolvedOrder;
           var bookSel = document.getElementById('cardBookSelect');
           var unitSel = document.getElementById('cardUnitSelect');
           populateBookSelect(bookSel, state.cardBook);
@@ -2699,23 +3266,94 @@
           state.cardUnit = unitSel.value;
 
           var base = getFilteredItems(state.cardScope, state.cardBook, state.cardUnit, state.cardTarget);
-          deck = doShuffle ? shuffleArr(base) : base;
+          if (resolvedOrder === 'weakest') deck = sortByWeakness(base);
+          else if (resolvedOrder === 'random') deck = shuffleArr(base);
+          else deck = base;
         }
 
         state.cardDeck = deck;
         state.cardIndex = 0;
         state.cardFlipped = false;
+        state.cardMemoEditing = false;
         state.cardUndoStack = [];
         state.cardSessionStats = { ok: 0, weak: 0 };
         state.cardSessionMissed = [];
+        syncCardToolbarUI();
         renderCardStage();
       }
 
-      function renderWordDetailBlocks(w) {
+      function renderUserMemoBlock(id, isEditing) {
+        var existing = getUserMemo(id);
+        if (isEditing) {
+          return '<div class="user-memo-box js-no-flip">' +
+            '<div class="user-memo-head"><span>📝 マイメモを編集</span></div>' +
+            '<textarea class="memo-input js-memo-input" placeholder="覚え方・語呂合わせ・注意点などを自由にメモ…">' + escHtml(existing) + '</textarea>' +
+            '<div class="memo-editor-actions">' +
+              (existing ? '<button class="btn btn-sm btn-weak js-memo-delete" type="button">削除</button>' : '') +
+              '<button class="btn btn-sm js-memo-cancel" type="button">キャンセル</button>' +
+              '<button class="btn btn-sm btn-primary js-memo-save" type="button">保存</button>' +
+            '</div>' +
+          '</div>';
+        }
+        if (existing) {
+          return '<div class="user-memo-box js-no-flip">' +
+            '<div class="user-memo-head">' +
+              '<span>📝 マイメモ</span>' +
+              '<button class="btn btn-sm js-memo-edit" type="button">✏️ 編集</button>' +
+            '</div>' +
+            '<div class="user-memo-text">' + escHtml(existing) + '</div>' +
+          '</div>';
+        }
+        return '<button class="memo-add-btn js-memo-edit js-no-flip" type="button">＋ ひとことメモを追加</button>';
+      }
+
+      function wireMemoBlockEvents(containerEl, wordId, onAfterSave, onToggleEdit) {
+        var noFlipEls = containerEl.querySelectorAll('.js-no-flip');
+        for (var i = 0; i < noFlipEls.length; i++) {
+          noFlipEls[i].addEventListener('click', function (e) { e.stopPropagation(); });
+        }
+        var editBtn = containerEl.querySelector('.js-memo-edit');
+        if (editBtn) {
+          editBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            onToggleEdit(true);
+          });
+        }
+        var cancelBtn = containerEl.querySelector('.js-memo-cancel');
+        if (cancelBtn) {
+          cancelBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            onToggleEdit(false);
+          });
+        }
+        var saveBtn = containerEl.querySelector('.js-memo-save');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var ta = containerEl.querySelector('.js-memo-input');
+            var val = ta ? ta.value : '';
+            setUserMemo(wordId, val);
+            showToast(val.trim() ? '📝 メモを保存しました' : 'メモを削除しました');
+            onAfterSave();
+          });
+        }
+        var delBtn = containerEl.querySelector('.js-memo-delete');
+        if (delBtn) {
+          delBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            setUserMemo(wordId, '');
+            showToast('メモを削除しました');
+            onAfterSave();
+          });
+        }
+      }
+
+      function renderWordDetailBlocks(w, isMemoEditing) {
         var html = '';
         if (w.memo) {
-          html += '<div class="memo-note">✏️ メモ：' + escHtml(w.memo) + '</div>';
+          html += '<div class="memo-note">✏️ 書籍メモ：' + escHtml(w.memo) + '</div>';
         }
+        html += renderUserMemoBlock(w.id, isMemoEditing);
         if (w.exampleEn) {
           html += '<div class="section-box">' +
             '<div class="section-lbl">' +
@@ -2752,14 +3390,17 @@
         return html;
       }
 
-      function renderPeriDetailBlocks(p) {
+      function renderPeriDetailBlocks(p, isMemoEditing) {
         var parent = p.parentWord;
-        var html = '';
+        var html = renderUserMemoBlock(p.id, isMemoEditing);
         if (parent) {
           html += '<div class="section-box">' +
             '<div class="section-lbl peri-lbl">' +
               '<span>収録元の見出し語（' + escHtml(parent.unit) + ' #' + escHtml(parent.num) + '）</span>' +
-              '<button class="btn btn-sm js-speak-ex" type="button" data-text="' + escHtml(parent.word) + '">🔊 見出し語</button>' +
+              '<div style="display:flex;gap:5px;align-items:center;">' +
+                '<button class="btn btn-sm js-speak-ex" type="button" data-text="' + escHtml(parent.word) + '">🔊</button>' +
+                '<button class="btn btn-sm btn-peri-soft js-open-parent-modal" type="button" data-parent-id="' + escHtml(parent.id) + '">📖 詳細を開く</button>' +
+              '</div>' +
             '</div>' +
             '<div style="font-size:15px;font-weight:900;margin-bottom:3px;">' + escHtml(parent.word) +
               (parent.phonetic ? ' <span class="panel-sub">' + escHtml(parent.phonetic) + '</span>' : '') +
@@ -2789,6 +3430,7 @@
 
       function renderCardStage() {
         syncScopeButtons('cardScopeSwitch', state.cardScope);
+        syncCardToolbarUI();
         var isRangeScope = state.cardScope === 'range';
         var isPeriScope = state.cardScope === 'peripheral';
         var stage = document.getElementById('swipeStage');
@@ -2817,7 +3459,7 @@
           var titlePrefix = isRangeScope ? '範囲指定 ' : (isPeriScope ? '周辺難語 ' : '');
           var mainBtnCls = isRangeScope ? 'btn-range' : (isPeriScope ? 'btn-peri' : 'btn-primary');
           var missedCount = state.cardSessionMissed.length;
-          var retryLabel = isRangeScope && missedCount > 0
+          var retryLabel = missedCount > 0
             ? '🔥 今「覚えてない」にした ' + missedCount + ' 語だけ復習'
             : '🔥 覚えてないだけもう1周';
           var nextSetLabel = isRangeScope
@@ -2835,15 +3477,15 @@
             '</div>' +
           '</div>';
           document.getElementById('btnRetryWeakDeck').addEventListener('click', function () {
-            if (isRangeScope && state.cardSessionMissed.length > 0) {
-              buildCardDeck(true, state.cardSessionMissed.slice());
+            if (state.cardSessionMissed.length > 0) {
+              buildCardDeck('random', state.cardSessionMissed.slice());
             } else {
               state.cardTarget = 'weak';
-              buildCardDeck(true);
+              buildCardDeck('random');
             }
           });
           document.getElementById('btnRestartSameDeck').addEventListener('click', function () {
-            buildCardDeck(isRangeScope && state.rangeOrder === 'random');
+            buildCardDeck(isRangeScope ? state.rangeOrder : state.cardSortMode);
           });
           var reopenBtn = document.getElementById('btnReopenRangeSetup');
           if (reopenBtn) {
@@ -2868,45 +3510,74 @@
         var stBadge = rec.status === 'mastered'
           ? '<span class="badge badge-ok">覚えてる</span>'
           : (rec.status === 'weak' ? '<span class="badge badge-weak">覚えてない</span>' : '<span class="badge">未学習</span>');
+        var missBadge = rec.wrongCount > 0
+          ? '<span class="badge badge-weak">✕' + rec.wrongCount + '回</span>'
+          : '';
 
         var badgesHtml = isPeri
           ? '<span class="badge ' + (w.kind === 'focus' ? 'badge-focus' : 'badge-peri') + '">' + escHtml(w.kindLabel) + '</span>' +
             '<span class="badge">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>' +
             (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
-            stBadge
+            stBadge + missBadge
           : '<span class="badge badge-book">' + (isRangeScope ? '見出し語 ' : '') + escHtml(w.unit) + '</span>' +
             '<span class="badge">#' + escHtml(w.num) + '</span>' +
             (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
-            stBadge;
+            stBadge + missBadge;
 
         var innerHtml = '';
         if (!state.cardFlipped) {
-          innerHtml =
-            '<div class="card-meta-bar">' +
-              '<div class="badge-group">' + badgesHtml + '</div>' +
-              '<button class="bookmark-icon-btn ' + (rec.saved ? 'saved' : '') + ' js-card-save" type="button" aria-label="保存">' + (rec.saved ? '🔖' : '☆') + '</button>' +
-            '</div>' +
-            '<div class="card-front-body">' +
-              '<div class="card-word">' + escHtml(w.word) + '</div>' +
-              (w.phonetic ? '<div class="card-phonetic">' + escHtml(w.phonetic) + '</div>' : (isPeri && w.parentWord ? '<div class="card-phonetic">収録元：#' + escHtml(w.parentWord.num) + ' ' + escHtml(w.parentWord.word) + '</div>' : '')) +
-              '<div class="audio-row">' +
-                '<button class="btn btn-sm js-speak-word" data-rate="1.0" type="button">🔊 通常</button>' +
-                '<button class="btn btn-sm js-speak-word" data-rate="0.75" type="button">🐢 ゆっくり</button>' +
+          if (state.cardReverse) {
+            // 日→英 リバース表面（日本語訳のみ表示）
+            innerHtml =
+              '<div class="card-meta-bar">' +
+                '<div class="badge-group">' + badgesHtml + '</div>' +
+                '<button class="bookmark-icon-btn ' + (rec.saved ? 'saved' : '') + ' js-card-save" type="button" aria-label="保存">' + (rec.saved ? '🔖' : '☆') + '</button>' +
               '</div>' +
-            '</div>' +
-            '<div class="tap-hint">タップして意味を見る ／ 左右にスワイプで分類</div>';
+              '<div class="card-front-body">' +
+                '<div class="reverse-tag">🔄 日→英モード</div>' +
+                '<div class="card-meaning-front">' + escHtml(w.meaning) + '</div>' +
+              '</div>' +
+              '<div class="tap-hint">タップして英単語・音声を見る ／ 左右にスワイプで分類</div>';
+          } else {
+            // 通常 英→日 表面
+            innerHtml =
+              '<div class="card-meta-bar">' +
+                '<div class="badge-group">' + badgesHtml + '</div>' +
+                '<button class="bookmark-icon-btn ' + (rec.saved ? 'saved' : '') + ' js-card-save" type="button" aria-label="保存">' + (rec.saved ? '🔖' : '☆') + '</button>' +
+              '</div>' +
+              '<div class="card-front-body">' +
+                '<div class="card-word">' + escHtml(w.word) + '</div>' +
+                (w.phonetic ? '<div class="card-phonetic">' + escHtml(w.phonetic) + '</div>' : (isPeri && w.parentWord ? '<div class="card-phonetic">収録元：#' + escHtml(w.parentWord.num) + ' ' + escHtml(w.parentWord.word) + '</div>' : '')) +
+                '<div class="audio-row">' +
+                  '<button class="btn btn-sm js-speak-word" data-rate="1.0" type="button">🔊 通常</button>' +
+                  '<button class="btn btn-sm js-speak-word" data-rate="0.75" type="button">🐢 ゆっくり</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tap-hint">タップして意味を見る ／ 左右にスワイプで分類</div>';
+          }
         } else {
+          // 裏面（英→日／日→英 共通で全情報＋音声＋マイメモ表示）
+          var backAudioBtns = state.cardReverse
+            ? '<div style="display:flex;gap:6px;flex-shrink:0;">' +
+                '<button class="btn btn-sm js-speak-word" data-rate="1.0" type="button">🔊</button>' +
+                '<button class="btn btn-sm js-speak-word" data-rate="0.75" type="button">🐢</button>' +
+              '</div>'
+            : '<button class="btn btn-sm js-speak-word" data-rate="1.0" type="button">🔊</button>';
+
           innerHtml =
             '<div class="card-meta-bar">' +
               '<div class="badge-group">' + badgesHtml + '</div>' +
               '<button class="bookmark-icon-btn ' + (rec.saved ? 'saved' : '') + ' js-card-save" type="button" aria-label="保存">' + (rec.saved ? '🔖' : '☆') + '</button>' +
             '</div>' +
             '<div class="card-back-header">' +
-              '<div class="card-back-word">' + escHtml(w.word) + '</div>' +
-              '<button class="btn btn-sm js-speak-word" data-rate="1.0" type="button">🔊</button>' +
+              '<div>' +
+                '<div class="card-back-word">' + escHtml(w.word) + '</div>' +
+                (w.phonetic ? '<div class="panel-sub">' + escHtml(w.phonetic) + '</div>' : '') +
+              '</div>' +
+              backAudioBtns +
             '</div>' +
             '<div class="meaning-box">' + escHtml(w.meaning) + '</div>' +
-            (isPeri ? renderPeriDetailBlocks(w) : renderWordDetailBlocks(w)) +
+            (isPeri ? renderPeriDetailBlocks(w, state.cardMemoEditing) : renderWordDetailBlocks(w, state.cardMemoEditing)) +
             '<div class="tap-hint" style="margin-top:8px;">タップで表に戻る ／ 左右にスワイプで次へ</div>';
         }
 
@@ -2925,9 +3596,12 @@
         var w = state.cardDeck[state.cardIndex];
         var isPeri = !!w.isPeri;
         var prevRec = Object.assign({}, getRec(w.id, isPeri));
-        state.cardUndoStack.push({ index: state.cardIndex, wordId: w.id, isPeri: isPeri, prevRec: prevRec, addedAs: status });
+        var todayStr = getTodayDateStr();
+        state.cardUndoStack.push({ index: state.cardIndex, wordId: w.id, isPeri: isPeri, prevRec: prevRec, addedAs: status, countedDate: todayStr });
 
         setWordStatus(w.id, status, status === 'mastered', isPeri);
+        recordDailyActivity('swipe', 1);
+
         if (status === 'mastered') {
           state.cardSessionStats.ok++;
         } else {
@@ -2943,11 +3617,13 @@
           setTimeout(function () {
             state.cardIndex++;
             state.cardFlipped = false;
+            state.cardMemoEditing = false;
             renderCardStage();
           }, 200);
         } else {
           state.cardIndex++;
           state.cardFlipped = false;
+          state.cardMemoEditing = false;
           renderCardStage();
         }
       }
@@ -2965,6 +3641,9 @@
           state.progress[last.wordId] = last.prevRec;
           saveProgress();
         }
+        if (last.countedDate === getTodayDateStr()) {
+          recordDailyActivity('swipe', -1);
+        }
         if (last.addedAs === 'mastered' && state.cardSessionStats.ok > 0) state.cardSessionStats.ok--;
         if (last.addedAs === 'weak') {
           if (state.cardSessionStats.weak > 0) state.cardSessionStats.weak--;
@@ -2972,6 +3651,7 @@
         }
         state.cardIndex = last.index;
         state.cardFlipped = false;
+        state.cardMemoEditing = false;
         renderCardStage();
         showToast('↩ 1つ前のカードに戻しました');
       }
@@ -3003,6 +3683,29 @@
             renderCardStage();
           });
         }
+        var parentModalBtns = cardEl.querySelectorAll('.js-open-parent-modal');
+        for (var pm = 0; pm < parentModalBtns.length; pm++) {
+          parentModalBtns[pm].addEventListener('click', function (e) {
+            e.stopPropagation();
+            var pid = this.getAttribute('data-parent-id');
+            if (pid) openDetailModal(pid, false);
+          });
+        }
+
+        // Inline Memo Editor wiring on card back
+        wireMemoBlockEvents(
+          cardEl,
+          w.id,
+          function () { state.cardMemoEditing = false; renderCardStage(); },
+          function (editing) {
+            state.cardMemoEditing = editing;
+            renderCardStage();
+            if (editing) {
+              var ta = document.querySelector('#activeFlashcard .js-memo-input');
+              if (ta) ta.focus();
+            }
+          }
+        );
 
         var startX = 0, startY = 0, currentX = 0;
         var dragging = false;
@@ -3011,7 +3714,7 @@
         var stampWeak = document.getElementById('stampWeak');
 
         function onStart(x, y, target) {
-          if (target && target.closest('button')) return;
+          if (target && target.closest('button, textarea, input, select, .js-no-flip')) return;
           startX = x; startY = y; currentX = 0;
           dragging = true; axisLocked = null;
           cardEl.style.transition = 'none';
@@ -3050,6 +3753,7 @@
             }
           } else if (!axisLocked) {
             state.cardFlipped = !state.cardFlipped;
+            state.cardMemoEditing = false;
             renderCardStage();
           }
         }
@@ -3255,6 +3959,7 @@
               var cur = getRec(q.recId, q.isPeri);
               setWordStatus(q.recId, cur.status === 'unseen' ? 'mastered' : cur.status, true, q.isPeri);
             }
+            recordDailyActivity('quiz', 1);
 
             state.quizResults.push({ q: q, isCorrect: isCorrect });
             var fb = document.getElementById('quizFeedbackArea');
@@ -3359,6 +4064,7 @@
           if ((w.word || '').toLowerCase().indexOf(q) !== -1) return true;
           if ((w.num || '').toLowerCase().indexOf(q) !== -1) return true;
           if ((w.meaning || '').toLowerCase().indexOf(q) !== -1) return true;
+          if (getUserMemo(w.id).toLowerCase().indexOf(q) !== -1) return true;
           if (isPeri) {
             if (w.parentWord && (w.parentWord.word + ' ' + w.parentWord.meaning).toLowerCase().indexOf(q) !== -1) return true;
             return false;
@@ -3391,6 +4097,7 @@
                 subMeta +
                 '<span class="list-word">' + escHtml(w.word) + '</span>' +
                 (w.pos ? '<span class="mini-pos">' + escHtml(w.pos) + '</span>' : '') +
+                (getUserMemo(w.id) ? '<span class="mini-pos" title="マイメモあり">📝</span>' : '') +
               '</div>' +
               '<div class="list-meaning js-red-target">' + escHtml(w.meaning) + '</div>' +
             '</div>' +
@@ -3404,7 +4111,7 @@
       }
 
       /* ========= DETAIL MODAL (Headword & Peripheral) ========= */
-      function openDetailModal(id, isPeri) {
+      function openDetailModal(id, isPeri, isMemoEditing) {
         var w = isPeri ? state.periMap[id] : state.wordMap[id];
         if (!w) return;
         var rec = getRec(w.id, isPeri);
@@ -3415,12 +4122,14 @@
           ? '<span class="badge ' + (w.kind === 'focus' ? 'badge-focus' : 'badge-peri') + '">' + escHtml(w.kindLabel) + '</span>' +
             '<span class="badge">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>'
           : '<span class="badge badge-book">' + escHtml(w.unit) + ' #' + escHtml(w.num) + '</span>';
+        var missBadge = rec.wrongCount > 0 ? '<span class="badge badge-weak">✕' + rec.wrongCount + '回</span>' : '';
 
         sheet.innerHTML =
           '<div class="card-meta-bar">' +
             '<div class="badge-group">' +
               badgeHtml +
               (w.pos ? '<span class="badge">' + escHtml(w.pos) + '</span>' : '') +
+              missBadge +
             '</div>' +
             '<button class="btn btn-sm" id="btnCloseModal" type="button">✕ 閉じる</button>' +
           '</div>' +
@@ -3438,7 +4147,7 @@
             '<button class="btn btn-sm ' + (rec.status === 'mastered' ? 'btn-ok' : '') + '" id="modalSetOk" type="button">◯ 覚えてる</button>' +
             '<button class="btn btn-sm ' + (rec.saved ? 'btn-save' : '') + '" id="modalToggleSave" type="button">' + (rec.saved ? '🔖 保存済' : '☆ 保存') + '</button>' +
           '</div>' +
-          (isPeri ? renderPeriDetailBlocks(w) : renderWordDetailBlocks(w));
+          (isPeri ? renderPeriDetailBlocks(w, !!isMemoEditing) : renderWordDetailBlocks(w, !!isMemoEditing));
 
         modal.classList.add('open');
 
@@ -3449,20 +4158,46 @@
         for (var i = 0; i < exBtns.length; i++) {
           exBtns[i].addEventListener('click', function () { speak(this.getAttribute('data-text'), 0.95); });
         }
+        var parentBtns = sheet.querySelectorAll('.js-open-parent-modal');
+        for (var p = 0; p < parentBtns.length; p++) {
+          parentBtns[p].addEventListener('click', function () {
+            var pid = this.getAttribute('data-parent-id');
+            if (pid) openDetailModal(pid, false, false);
+          });
+        }
+        wireMemoBlockEvents(
+          sheet,
+          w.id,
+          function () {
+            openDetailModal(w.id, isPeri, false);
+            if (state.activeTab === 'list') renderList();
+            if (state.activeTab === 'cards') renderCardStage();
+          },
+          function (editing) {
+            openDetailModal(w.id, isPeri, editing);
+            if (editing) {
+              var ta = sheet.querySelector('.js-memo-input');
+              if (ta) ta.focus();
+            }
+          }
+        );
         document.getElementById('modalSetWeak').addEventListener('click', function () {
           setWordStatus(w.id, 'weak', null, isPeri);
-          openDetailModal(w.id, isPeri);
+          openDetailModal(w.id, isPeri, false);
           if (state.activeTab === 'list') renderList();
+          if (state.activeTab === 'cards') renderCardStage();
         });
         document.getElementById('modalSetOk').addEventListener('click', function () {
           setWordStatus(w.id, 'mastered', null, isPeri);
-          openDetailModal(w.id, isPeri);
+          openDetailModal(w.id, isPeri, false);
           if (state.activeTab === 'list') renderList();
+          if (state.activeTab === 'cards') renderCardStage();
         });
         document.getElementById('modalToggleSave').addEventListener('click', function () {
           toggleWordSaved(w.id, isPeri);
-          openDetailModal(w.id, isPeri);
+          openDetailModal(w.id, isPeri, false);
           if (state.activeTab === 'list') renderList();
+          if (state.activeTab === 'cards') renderCardStage();
         });
       }
 
@@ -3528,10 +4263,12 @@
         // Home: 範囲指定スワイプ暗記へジャンプ
         document.getElementById('homeOpenRangeSwipe').addEventListener('click', function () {
           state.cardScope = 'range';
-          state.rangeBook = state.homeBook;
+          if (!state.hasSavedRangePref) {
+            state.rangeBook = state.homeBook;
+          }
           state.cardTarget = 'all';
           state.rangePanelOpen = true;
-          buildCardDeck(false);
+          buildCardDeck(state.rangeOrder);
           switchTab('cards');
         });
 
@@ -3605,68 +4342,92 @@
           state.cardUnit = this.value; buildCardDeck(false);
         });
 
-        // Range Swipe Controls
+        // Range Swipe Controls (A-1 auto-save prefs + A-2 lightweight num input)
         document.getElementById('btnToggleRangePanel').addEventListener('click', function () {
           state.rangePanelOpen = true;
           syncRangeUI();
         });
         document.getElementById('btnCloseRangePanel').addEventListener('click', function () {
           state.rangePanelOpen = false;
-          syncRangeUI();
+          if (state.rangeDirty) {
+            buildCardDeck(state.rangeOrder);
+          } else {
+            syncRangeUI();
+          }
         });
         var rkBtns = document.querySelectorAll('#rangeKindSeg .rseg-btn');
         for (var rk = 0; rk < rkBtns.length; rk++) {
           rkBtns[rk].addEventListener('click', function () {
             state.rangeKind = this.getAttribute('data-rkind');
-            buildCardDeck(false);
+            state.rangeDirty = true;
+            saveRangePrefs();
+            syncRangeUI();
           });
         }
         document.getElementById('rangeBookSelect').addEventListener('change', function () {
           state.rangeBook = this.value;
           state.rangeStartDay = '';
           state.rangeEndDay = '';
-          buildCardDeck(false);
+          state.rangeDirty = true;
+          saveRangePrefs();
+          syncRangeUI();
         });
         var rbBtns = document.querySelectorAll('#rangeBySeg .rseg-btn');
         for (var rb = 0; rb < rbBtns.length; rb++) {
           rbBtns[rb].addEventListener('click', function () {
             state.rangeBy = this.getAttribute('data-rby');
-            buildCardDeck(false);
+            state.rangeDirty = true;
+            saveRangePrefs();
+            syncRangeUI();
           });
         }
         document.getElementById('rangeStartDay').addEventListener('change', function () {
           state.rangeStartDay = this.value;
-          buildCardDeck(false);
+          state.rangeDirty = true;
+          saveRangePrefs();
+          updateRangeHintAndSummary();
         });
         document.getElementById('rangeEndDay').addEventListener('change', function () {
           state.rangeEndDay = this.value;
-          buildCardDeck(false);
+          state.rangeDirty = true;
+          saveRangePrefs();
+          updateRangeHintAndSummary();
         });
         document.getElementById('rangeStartNum').addEventListener('input', function () {
           state.rangeStartNum = this.value;
-          buildCardDeck(false);
+          state.rangeDirty = true;
+          saveRangePrefs();
+          updateRangeHintAndSummary();
         });
         document.getElementById('rangeEndNum').addEventListener('input', function () {
           state.rangeEndNum = this.value;
-          buildCardDeck(false);
+          state.rangeDirty = true;
+          saveRangePrefs();
+          updateRangeHintAndSummary();
         });
         var rcBtns = document.querySelectorAll('#rangeCountGrid .count-btn');
         for (var rc = 0; rc < rcBtns.length; rc++) {
           rcBtns[rc].addEventListener('click', function () {
             state.rangeCount = parseInt(this.getAttribute('data-rcount'), 10) || 30;
-            buildCardDeck(false);
+            state.rangeDirty = true;
+            saveRangePrefs();
+            syncRangeUI();
           });
         }
         var roBtns = document.querySelectorAll('#rangeOrderSeg .rseg-btn');
         for (var ro = 0; ro < roBtns.length; ro++) {
           roBtns[ro].addEventListener('click', function () {
             state.rangeOrder = this.getAttribute('data-rorder');
-            buildCardDeck(false);
+            state.rangeDirty = true;
+            saveRangePrefs();
+            syncRangeUI();
+            syncCardToolbarUI();
           });
         }
         document.getElementById('btnApplyRangeDeck').addEventListener('click', function () {
           state.rangePanelOpen = false;
-          buildCardDeck(state.rangeOrder === 'random');
+          saveRangePrefs();
+          buildCardDeck(state.rangeOrder);
           if (state.cardDeck.length) {
             showToast('🎯 ' + state.cardDeck.length + '枚でスワイプ開始！');
           }
@@ -3676,14 +4437,40 @@
         for (var c = 0; c < cChips.length; c++) {
           cChips[c].addEventListener('click', function () {
             state.cardTarget = this.getAttribute('data-target');
-            buildCardDeck(false);
+            buildCardDeck(state.cardScope === 'range' ? state.rangeOrder : state.cardSortMode);
           });
         }
+        document.getElementById('cardReverseBtn').addEventListener('click', function () {
+          state.cardReverse = !state.cardReverse;
+          state.cardFlipped = false;
+          state.cardMemoEditing = false;
+          saveReversePref();
+          syncCardToolbarUI();
+          renderCardStage();
+          showToast(state.cardReverse ? '🔄 日→英モード（意味→英単語）' : '📘 英→日モード（通常）');
+        });
+        document.getElementById('cardWeakSortBtn').addEventListener('click', function () {
+          if (state.cardScope === 'range') {
+            state.rangeOrder = 'weakest';
+            saveRangePrefs();
+          }
+          buildCardDeck('weakest');
+          showToast('🔥 ミスが多い順に並び替えました');
+        });
         document.getElementById('cardShuffleBtn').addEventListener('click', function () {
-          buildCardDeck(true); showToast('🔀 シャッフルしました');
+          if (state.cardScope === 'range') {
+            state.rangeOrder = 'random';
+            saveRangePrefs();
+          }
+          buildCardDeck('random');
+          showToast('🔀 シャッフルしました');
         });
         document.getElementById('cardRestartBtn').addEventListener('click', function () {
-          buildCardDeck(false);
+          if (state.cardScope === 'range') {
+            buildCardDeck(state.rangeOrder);
+          } else {
+            buildCardDeck('order');
+          }
         });
         document.getElementById('btnSwipeWeak').addEventListener('click', function () {
           classifyCurrentCard('weak', -1);
@@ -3779,11 +4566,14 @@
 
         // Manage: Backup & Restore
         document.getElementById('btnCopyBackup').addEventListener('click', function () {
+          ensureTodayStats();
           var payload = JSON.stringify({
-            version: '3.3',
+            version: '3.4',
             exportedAt: new Date().toISOString(),
             progress: state.progress,
-            periProgress: state.periProgress
+            periProgress: state.periProgress,
+            userMemos: state.userMemos,
+            dailyStats: state.dailyStats
           });
           document.getElementById('backupTextarea').value = payload;
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3798,11 +4588,14 @@
         });
 
         document.getElementById('btnDownloadBackup').addEventListener('click', function () {
+          ensureTodayStats();
           var payload = JSON.stringify({
-            version: '3.3',
+            version: '3.4',
             exportedAt: new Date().toISOString(),
             progress: state.progress,
-            periProgress: state.periProgress
+            periProgress: state.periProgress,
+            userMemos: state.userMemos,
+            dailyStats: state.dailyStats
           }, null, 2);
           var blob = new Blob([payload], { type: 'application/json' });
           var url = URL.createObjectURL(blob);
@@ -3821,9 +4614,10 @@
           if (!txt) { showToast('JSONを貼り付けてください'); return; }
           try {
             var parsed = JSON.parse(txt);
-            var hMap = parsed.progress || (!parsed.periProgress ? parsed : null);
+            var hMap = parsed.progress || (!parsed.periProgress && !parsed.userMemos ? parsed : null);
             var pMap = parsed.periProgress || null;
-            var hCount = 0, pCount = 0;
+            var mMap = parsed.userMemos || null;
+            var hCount = 0, pCount = 0, mCount = 0;
             if (hMap && typeof hMap === 'object') {
               Object.keys(hMap).forEach(function (wid) {
                 if (/^(pinnacle|idiomatic|extra)-/.test(wid) || state.wordMap[wid]) {
@@ -3842,8 +4636,25 @@
               });
               savePeriProgress();
             }
+            if (mMap && typeof mMap === 'object') {
+              Object.keys(mMap).forEach(function (mid) {
+                if (typeof mMap[mid] === 'string' && mMap[mid].trim()) {
+                  state.userMemos[mid] = mMap[mid].trim();
+                  mCount++;
+                }
+              });
+              saveUserMemos();
+            }
+            if (parsed.dailyStats && parsed.dailyStats.date === getTodayDateStr()) {
+              state.dailyStats = {
+                date: parsed.dailyStats.date,
+                swipe: Math.max(0, Number(parsed.dailyStats.swipe || 0)),
+                quiz: Math.max(0, Number(parsed.dailyStats.quiz || 0))
+              };
+              saveDailyStats();
+            }
             renderHome();
-            showToast('♻ 見出し' + hCount + '語・周辺' + pCount + '語を復元');
+            showToast('♻ 見出し' + hCount + '・周辺' + pCount + '・メモ' + mCount + '件を復元');
           } catch (e) {
             showToast('JSONの形式が正しくありません');
           }
@@ -3893,11 +4704,48 @@
         });
       }
 
+      /* ========= Splash Screen Controller ========= */
+      var splashDismissed = false;
+      var splashAnimDone = false;
+      var splashDataDone = false;
+
+      function dismissSplash() {
+        if (splashDismissed) return;
+        splashDismissed = true;
+        var el = document.getElementById('splashScreen');
+        if (!el) return;
+        el.classList.add('is-leaving');
+        setTimeout(function () {
+          el.classList.add('is-gone');
+        }, 400);
+      }
+
+      function tryDismissSplash() {
+        if (splashAnimDone && splashDataDone) {
+          dismissSplash();
+        }
+      }
+
       /* ========= Boot ========= */
       function boot() {
         applyTheme(getThemePref(), false);
         loadProgressWithAutoMigration();
+        loadDailyStats();
+        loadUserMemos();
+        loadRangePrefs();
         wireEvents();
+
+        var splashEl = document.getElementById('splashScreen');
+        if (splashEl) {
+          splashEl.addEventListener('click', dismissSplash);
+        }
+        // Let the clockwise circle complete (~0.98s) + brief finish beat (~0.27s)
+        setTimeout(function () {
+          splashAnimDone = true;
+          tryDismissSplash();
+        }, 1250);
+        // Hard safety timeout so splash can never get stuck
+        setTimeout(dismissSplash, 3200);
 
         Promise.all(CANDIDATE_FILES.map(loadScript)).then(function () {
           var loadedPacks = rawPacks.slice();
@@ -3919,7 +4767,7 @@
 
           rawPacks = loadedPacks;
           compilePacks(rawPacks);
-          if (state.words.length) {
+          if (state.words.length && !state.hasSavedRangePref) {
             var maxN = state.words.reduce(function (acc, w) {
               var n = parseInt(w.num, 10) || 0;
               return n > acc ? n : acc;
@@ -3929,6 +4777,13 @@
           updateHeaderBadge();
           renderHome();
           buildCardDeck(false);
+
+          var splashSub = document.getElementById('splashSub');
+          if (splashSub && state.words.length) {
+            splashSub.textContent = 'TanGO · ' + state.words.length + ' + ' + state.periWords.length + ' WORDS';
+          }
+          splashDataDone = true;
+          tryDismissSplash();
         });
       }
 
